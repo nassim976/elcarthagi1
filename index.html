@@ -1,116 +1,870 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Carthagi - متجر إلكتروني</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#101010">
+
+  <title>ELCARTHAGI | Wear Your Identity</title>
+
+  <meta name="description" content="ELCARTHAGI - Discover premium streetwear, sportswear and personalized T-shirts. Wear your identity.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
+
 <body>
-  <header>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <p data-i18n="announcement">
+      ELCARTHAGI — WEAR YOUR IDENTITY
+    </p>
+  </div>
+
+  <!-- HEADER -->
+  <header class="main-header">
+
     <div class="header-container">
-      <a href="index.html" class="logo">El Carthagi</a>
-      <nav>
-        <a href="index.html" class="active">الرئيسية</a>
-        <a href="products.html">المنتجات</a>
-        <a href="cart.html">سلة المشتريات 🛒 (<span id="cart-count">0</span>)</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        ☰
+      </button>
+
+      <a href="#home" class="brand-logo">
+        <img src="logo.PNG" alt="ELCARTHAGI Logo">
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+
+        <a href="#home" data-i18n="home">الرئيسية</a>
+
+        <a href="#shop" data-i18n="shop">المتجر</a>
+
+        <a href="#collections" data-i18n="collections">المجموعات</a>
+
+        <a href="#customize" data-i18n="customize">صمم قميصك</a>
+
+        <a href="#collaborations" data-i18n="collaborations">التعاونات</a>
+
+        <a href="#about" data-i18n="about">من نحن</a>
+
       </nav>
+
+      <div class="header-actions">
+
+        <button id="languageToggle" class="language-btn" type="button">
+          EN
+        </button>
+
+        <button id="searchToggle" class="icon-btn" aria-label="Search">
+          ⌕
+        </button>
+
+        <button id="cartToggle" class="cart-btn" aria-label="Shopping cart">
+          ♧
+          <span id="cartCount">0</span>
+        </button>
+
+      </div>
+
     </div>
+
   </header>
 
-  <section class="hero">
-    <div class="hero-content">
-      <h1>مرحباً بكم في متجر El Carthagi</h1>
-      <p>تسوق منتجاتنا المميزة بكل سهولة وأمان مع توصيل سريع لجميع أنحاء تونس</p>
-      <a href="products.html" class="btn btn-hero">تسوق الآن</a>
-    </div>
+
+  <!-- SEARCH -->
+  <section class="search-section" id="searchSection" hidden>
+
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="ابحث عن منتج..."
+      data-i18n-placeholder="searchPlaceholder"
+    >
+
+    <button id="searchClose" type="button">✕</button>
+
   </section>
 
-  <section class="features">
-    <div class="feature-card">
-      <div class="feature-icon">
-        <img src="https://placehold.co/80x80/e67e22/ffffff?text=🚚" alt="توصيل سريع">
-      </div>
-      <h3>توصيل سريع</h3>
-      <p>توصيل خلال 24-48 ساعة لجميع أنحاء تونس</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">
-        <img src="https://placehold.co/80x80/2ecc71/ffffff?text=🔒" alt="دفع آمن">
-      </div>
-      <h3>دفع آمن</h3>
-      <p>طرق دفع متعددة وآمنة تناسب جميع احتياجاتك</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">
-        <img src="https://placehold.co/80x80/3498db/ffffff?text=💬" alt="دعم فوري">
-      </div>
-      <h3>دعم فوري</h3>
-      <p>فريق دعم متاح 24/7 لمساعدتك في أي وقت</p>
-    </div>
-  </section>
 
-  <section class="best-sellers">
-    <h2>أفضل المبيعات</h2>
-    <div class="products">
-      <div class="product">
-        <div class="product-badge">جديد</div>
-        <img src="https://placehold.co/300x300/e67e22/ffffff?text=قميص" alt="قميص Carthagi">
-        <h3>قميص Carthagi</h3>
-        <p class="price">50 TND</p>
-        <button class="add-to-cart-btn">أضف إلى السلة</button>
-      </div>
-      <div class="product">
-        <div class="product-badge hot">الأكثر مبيعاً</div>
-        <img src="https://placehold.co/300x300/3498db/ffffff?text=قبعة" alt="قبعة Carthagi">
-        <h3>قبعة Carthagi</h3>
-        <p class="price">30 TND</p>
-        <button class="add-to-cart-btn">أضف إلى السلة</button>
-      </div>
-      <div class="product">
-        <img src="https://placehold.co/300x300/2ecc71/ffffff?text=شنطة" alt="شنطة Carthagi">
-        <h3>شنطة Carthagi</h3>
-        <p class="price">80 TND</p>
-        <button class="add-to-cart-btn">أضف إلى السلة</button>
-      </div>
-    </div>
-  </section>
+  <!-- HERO -->
+  <main>
 
-  <section class="testimonials">
-    <h2>آراء العملاء</h2>
-    <div class="testimonial-cards">
-      <div class="testimonial-card">
-        <div class="rating">★★★★★</div>
-        <p>"المنتج رائع وجودة عالية، التوصيل كان سريعاً جداً خلال يومين فقط!"</p>
-        <div class="customer">- محمد علي</div>
-      </div>
-      <div class="testimonial-card">
-        <div class="rating">★★★★★</div>
-        <p>"تعامل ممتاز وخدمة عملاء رائعة، سأكرر الشراء من المتجر قريباً."</p>
-        <div class="customer">- سارة أحمد</div>
-      </div>
-    </div>
-  </section>
+    <section class="hero-section" id="home">
 
-  <footer>
-    <div class="footer-content">
-      <div class="footer-logo">El Carthagi</div>
-      <div class="footer-links">
-        <a href="index.html">الرئيسية</a>
-        <a href="products.html">المنتجات</a>
-        <a href="cart.html">سلة المشتريات</a>
-        <a href="#">من نحن</a>
-        <a href="#">اتصل بنا</a>
+      <div class="hero-content">
+
+        <span class="hero-label" data-i18n="heroLabel">
+          AUTHENTIC STREETWEAR
+        </span>
+
+        <h1 data-i18n="heroTitle">
+          ارتدِ هويتك.
+          <br>
+          اصنع أسلوبك.
+        </h1>
+
+        <p data-i18n="heroDescription">
+          اكتشف عالماً من الملابس المستوحاة من الهوية القرطاجية،
+          حيث تلتقي الأصالة بالتصميم العصري.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#shop" class="btn btn-primary" data-i18n="shopNow">
+            تسوق الآن
+          </a>
+
+          <a href="#customize" class="btn btn-outline" data-i18n="designNow">
+            صمم قميصك
+          </a>
+
+        </div>
+
       </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85"
+          alt="ELCARTHAGI Streetwear Collection"
+        >
+      </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="categories-section" id="collections">
+
+      <div class="section-heading">
+
+        <span class="section-label">EXPLORE ELCARTHAGI</span>
+
+        <h2 data-i18n="categoriesTitle">
+          اكتشف مجموعاتنا
+        </h2>
+
+        <p data-i18n="categoriesDescription">
+          اختر أسلوبك واكتشف مجموعتك المفضلة.
+        </p>
+
+      </div>
+
+      <div class="categories-grid">
+
+        <button class="category-card" data-category-filter="tshirts">
+          <span>01</span>
+          <h3 data-i18n="tshirts">القمصان</h3>
+          <small>T-SHIRTS</small>
+        </button>
+
+        <button class="category-card" data-category-filter="sportswear">
+          <span>02</span>
+          <h3 data-i18n="sportswear">الملابس الرياضية</h3>
+          <small>SPORTSWEAR</small>
+        </button>
+
+        <button class="category-card" data-category-filter="custom">
+          <span>03</span>
+          <h3 data-i18n="customTshirts">قمصان مخصصة</h3>
+          <small>CUSTOM T-SHIRTS</small>
+        </button>
+
+        <button class="category-card" data-category-filter="hoodies">
+          <span>04</span>
+          <h3 data-i18n="hoodies">هوديز</h3>
+          <small>HOODIES</small>
+        </button>
+
+        <button class="category-card" data-category-filter="accessories">
+          <span>05</span>
+          <h3 data-i18n="accessories">الإكسسوارات</h3>
+          <small>ACCESSORIES</small>
+        </button>
+
+        <button class="category-card" data-category-filter="collections">
+          <span>06</span>
+          <h3 data-i18n="collections">المجموعات</h3>
+          <small>COLLECTIONS</small>
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- SHOP -->
+    <section class="shop-section" id="shop">
+
+      <div class="section-heading">
+
+        <span class="section-label">THE ELCARTHAGI STORE</span>
+
+        <h2 data-i18n="shopTitle">
+          اكتشف منتجاتنا
+        </h2>
+
+        <p data-i18n="shopDescription">
+          قطع مختارة بعناية لتعبر عن شخصيتك.
+        </p>
+
+      </div>
+
+      <div class="shop-toolbar">
+
+        <div class="filter-buttons">
+
+          <button class="filter-btn active" data-filter="all" data-i18n="all">
+            الكل
+          </button>
+
+          <button class="filter-btn" data-filter="tshirts" data-i18n="tshirts">
+            قمصان
+          </button>
+
+          <button class="filter-btn" data-filter="sportswear" data-i18n="sportswear">
+            رياضة
+          </button>
+
+          <button class="filter-btn" data-filter="hoodies" data-i18n="hoodies">
+            هوديز
+          </button>
+
+          <button class="filter-btn" data-filter="accessories" data-i18n="accessories">
+            إكسسوارات
+          </button>
+
+        </div>
+
+        <select id="sortProducts" aria-label="Sort products">
+          <option value="default" data-i18n="sortDefault">ترتيب المنتجات</option>
+          <option value="price-low" data-i18n="priceLow">السعر: من الأقل</option>
+          <option value="price-high" data-i18n="priceHigh">السعر: من الأعلى</option>
+          <option value="newest" data-i18n="newest">الأحدث</option>
+        </select>
+
+      </div>
+
+      <!-- Products generated by JavaScript -->
+      <div class="products-grid" id="productsGrid">
+
+        <div class="products-loading" id="productsLoading">
+          Loading products...
+        </div>
+
+      </div>
+
+      <div class="shop-more">
+        <button id="loadMoreProducts" class="btn btn-outline" type="button" data-i18n="loadMore">
+          عرض المزيد
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- CUSTOM T-SHIRT -->
+    <section class="custom-section" id="customize">
+
+      <div class="custom-content">
+
+        <span class="section-label">YOUR IDEA. YOUR DESIGN.</span>
+
+        <h2 data-i18n="customTitle">
+          صمم قميصك الخاص
+        </h2>
+
+        <p data-i18n="customDescription">
+          اختر اللون والمقاس، أضف تصميمك أو صورتك،
+          واصنع قطعة فريدة تحمل بصمتك.
+        </p>
+
+        <ul class="custom-features">
+
+          <li data-i18n="customFeature1">اختيار لون القميص</li>
+
+          <li data-i18n="customFeature2">اختيار المقاس</li>
+
+          <li data-i18n="customFeature3">رفع صورتك أو تصميمك</li>
+
+          <li data-i18n="customFeature4">إضافة نص خاص بك</li>
+
+        </ul>
+
+        <a href="#customizerTool" class="btn btn-primary" data-i18n="startDesign">
+          ابدأ التصميم
+        </a>
+
+      </div>
+
+      <div class="custom-image">
+
+        <img
+          src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1000&q=85"
+          alt="Custom T-shirt design"
+        >
+
+      </div>
+
+    </section>
+
+
+    <!-- CUSTOMIZER TOOL -->
+    <section class="customizer-section" id="customizerTool">
+
+      <div class="section-heading">
+
+        <span class="section-label">CREATE YOUR OWN</span>
+
+        <h2 data-i18n="builderTitle">
+          أداة تخصيص القميص
+        </h2>
+
+        <p data-i18n="builderDescription">
+          حول فكرتك إلى تصميم خاص بك.
+        </p>
+
+      </div>
+
+      <div class="customizer-container">
+
+        <div class="customizer-preview">
+
+          <div class="shirt-preview" id="shirtPreview">
+
+            <img
+              id="shirtBaseImage"
+              src="https://placehold.co/500x550/f4f4f4/222222?text=YOUR+T-SHIRT"
+              alt="T-shirt preview"
+            >
+
+            <img
+              id="designPreview"
+              alt="Your uploaded design"
+              hidden
+            >
+
+            <span id="customTextPreview"></span>
+
+          </div>
+
+        </div>
+
+        <form id="customizerForm" class="customizer-form">
+
+          <label for="shirtColor" data-i18n="chooseColor">
+            لون القميص
+          </label>
+
+          <select id="shirtColor" name="color">
+            <option value="Black">Black</option>
+            <option value="White">White</option>
+            <option value="Gray">Gray</option>
+            <option value="Navy">Navy</option>
+          </select>
+
+          <label for="shirtSize" data-i18n="chooseSize">
+            المقاس
+          </label>
+
+          <select id="shirtSize" name="size" required>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+
+          <label for="designUpload" data-i18n="uploadDesign">
+            ارفع التصميم
+          </label>
+
+          <input
+            type="file"
+            id="designUpload"
+            accept="image/png,image/jpeg,image/webp"
+          >
+
+          <label for="customText" data-i18n="addText">
+            أضف نصاً
+          </label>
+
+          <input
+            type="text"
+            id="customText"
+            maxlength="40"
+            placeholder="Your text..."
+          >
+
+          <label for="designPosition" data-i18n="designPosition">
+            مكان التصميم
+          </label>
+
+          <select id="designPosition">
+            <option value="center">Center</option>
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+          </select>
+
+          <button type="submit" class="btn btn-primary" data-i18n="addCustomCart">
+            أضف إلى السلة
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+
+    <!-- COLLABORATIONS -->
+    <section class="collaborations-section" id="collaborations">
+
+      <div class="section-heading">
+
+        <span class="section-label">CREATIVITY HAS NO LIMITS</span>
+
+        <h2 data-i18n="collabTitle">
+          التعاونات والشراكات
+        </h2>
+
+        <p data-i18n="collabDescription">
+          نؤمن بأن الإبداع يصبح أقوى عندما نتشارك الأفكار.
+        </p>
+
+      </div>
+
+      <div class="collab-content">
+
+        <div class="collab-card">
+          <h3>COLLABORATE WITH US</h3>
+          <p data-i18n="collabText">
+            هل لديك فكرة أو مشروع أو علامة تجارية؟
+            لنعمل معاً على صناعة شيء مختلف.
+          </p>
+
+          <a href="https://www.instagram.com/elcarthagi/"
+             target="_blank"
+             rel="noopener"
+             class="btn btn-primary"
+             data-i18n="contactUs">
+            تواصل معنا
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BRAND STORY -->
+    <section class="about-section" id="about">
+
+      <div class="about-image">
+
+        <img src="logo.PNG" alt="ELCARTHAGI Brand">
+
+      </div>
+
+      <div class="about-content">
+
+        <span class="section-label">OUR IDENTITY</span>
+
+        <h2 data-i18n="aboutTitle">
+          أكثر من مجرد ملابس
+        </h2>
+
+        <p data-i18n="aboutDescription">
+          ELCARTHAGI علامة ملابس تجمع بين الإبداع
+          والهوية والثقافة والتصميم العصري.
+
+          نهدف إلى تقديم قطع تعبر عن الشخصية
+          وتمنح كل شخص أسلوبه الخاص.
+        </p>
+
+        <strong>ELCARTHAGI — WEAR YOUR IDENTITY.</strong>
+
+      </div>
+
+    </section>
+
+
+    <!-- SOCIAL -->
+    <section class="social-section">
+
+      <div class="section-heading">
+
+        <span class="section-label">JOIN OUR COMMUNITY</span>
+
+        <h2 data-i18n="socialTitle">
+          تابع عالم ELCARTHAGI
+        </h2>
+
+      </div>
+
       <div class="social-links">
-        <a href="#"><img src="https://placehold.co/30x30/3b5998/ffffff?text=f" alt="Facebook"></a>
-        <a href="#"><img src="https://placehold.co/30x30/e4405f/ffffff?text=i" alt="Instagram"></a>
-        <a href="#"><img src="https://placehold.co/30x30/25D366/ffffff?text=w" alt="WhatsApp"></a>
+
+        <a href="https://www.instagram.com/elcarthagi/"
+           target="_blank"
+           rel="noopener">
+          INSTAGRAM ↗
+        </a>
+
+        <a href="https://www.tiktok.com/@elcarthagi"
+           target="_blank"
+           rel="noopener">
+          TIKTOK ↗
+        </a>
+
       </div>
-      <p class="copyright">© 2025 El Carthagi - جميع الحقوق محفوظة</p>
+
+    </section>
+
+  </main>
+
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+
+    <div class="cart-header">
+
+      <h2 data-i18n="cartTitle">سلة المشتريات</h2>
+
+      <button id="cartClose" type="button" aria-label="Close cart">
+        ✕
+      </button>
+
     </div>
+
+    <div id="cartItems" class="cart-items">
+
+      <p data-i18n="emptyCart">
+        سلة المشتريات فارغة.
+      </p>
+
+    </div>
+
+    <div class="cart-footer">
+
+      <div class="cart-total">
+        <span data-i18n="total">المجموع</span>
+        <strong id="cartTotal">0.00 TND</strong>
+      </div>
+
+      <button id="checkoutToggle" class="btn btn-primary" type="button" data-i18n="checkout">
+        تأكيد الطلب
+      </button>
+
+      <p data-i18n="shippingNote">
+        سيتم تأكيد تفاصيل الطلب قبل إتمامه.
+      </p>
+
+    </div>
+
+  </aside>
+
+
+  <!-- CHECKOUT -->
+  <section class="checkout-section" id="checkoutSection" hidden>
+
+    <div class="checkout-container">
+
+      <div class="checkout-header">
+
+        <h2 data-i18n="checkoutTitle">إتمام الطلب</h2>
+
+        <button id="checkoutClose" type="button">✕</button>
+
+      </div>
+
+      <form id="checkoutForm">
+
+        <div class="form-group">
+
+          <label for="customerName" data-i18n="fullName">
+            الاسم الكامل
+          </label>
+
+          <input
+            type="text"
+            id="customerName"
+            name="name"
+            required
+            autocomplete="name"
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="customerPhone" data-i18n="phone">
+            رقم الهاتف
+          </label>
+
+          <input
+            type="tel"
+            id="customerPhone"
+            name="phone"
+            required
+            autocomplete="tel"
+            placeholder="+216"
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="customerEmail" data-i18n="email">
+            البريد الإلكتروني
+          </label>
+
+          <input
+            type="email"
+            id="customerEmail"
+            name="email"
+            autocomplete="email"
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="customerAddress" data-i18n="address">
+            العنوان
+          </label>
+
+          <input
+            type="text"
+            id="customerAddress"
+            name="address"
+            required
+            autocomplete="street-address"
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="customerCity" data-i18n="city">
+            المدينة
+          </label>
+
+          <input
+            type="text"
+            id="customerCity"
+            name="city"
+            required
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="orderNotes" data-i18n="notes">
+            ملاحظات إضافية
+          </label>
+
+          <textarea
+            id="orderNotes"
+            name="notes"
+            rows="3"
+          ></textarea>
+
+        </div>
+
+        <div class="payment-methods">
+
+          <h3 data-i18n="paymentTitle">
+            طريقة الدفع
+          </h3>
+
+          <label class="payment-option">
+
+            <input
+              type="radio"
+              name="payment"
+              value="flouci"
+              required
+            >
+
+            <span>Flouci</span>
+
+          </label>
+
+          <label class="payment-option">
+
+            <input
+              type="radio"
+              name="payment"
+              value="d17"
+            >
+
+            <span>D17</span>
+
+          </label>
+
+        </div>
+
+        <div class="checkout-summary">
+
+          <span data-i18n="orderTotal">إجمالي الطلب</span>
+
+          <strong id="checkoutTotal">0.00 TND</strong>
+
+        </div>
+
+        <button
+          type="submit"
+          id="placeOrderBtn"
+          class="btn btn-primary"
+          data-i18n="placeOrder"
+        >
+          إرسال الطلب
+        </button>
+
+        <p class="checkout-security" data-i18n="secureNote">
+          تتم معالجة الدفع عبر قنوات الدفع الرسمية بعد ربطها.
+        </p>
+
+      </form>
+
+    </div>
+
+  </section>
+
+
+  <!-- ORDER SUCCESS -->
+  <section class="order-success" id="orderSuccess" hidden>
+
+    <div class="success-content">
+
+      <div class="success-icon">✓</div>
+
+      <h2 data-i18n="successTitle">
+        تم استلام طلبك!
+      </h2>
+
+      <p data-i18n="successDescription">
+        شكراً لثقتك في ELCARTHAGI.
+      </p>
+
+      <p>
+        <span data-i18n="orderNumber">رقم الطلب:</span>
+        <strong id="orderNumber"></strong>
+      </p>
+
+      <button id="continueShopping" class="btn btn-primary" type="button" data-i18n="continueShopping">
+        مواصلة التسوق
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+
+    <h2 data-i18n="newsletterTitle">
+      كن أول من يعرف جديدنا
+    </h2>
+
+    <p data-i18n="newsletterDescription">
+      اكتشف أحدث المنتجات والمجموعات.
+    </p>
+
+    <form id="newsletterForm">
+
+      <input
+        type="email"
+        id="newsletterEmail"
+        placeholder="Your email address"
+        required
+      >
+
+      <button type="submit" data-i18n="subscribe">
+        اشتراك
+      </button>
+
+    </form>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+
+    <div class="footer-container">
+
+      <div class="footer-brand">
+
+        <img src="logo.PNG" alt="ELCARTHAGI">
+
+        <h3>ELCARTHAGI</h3>
+
+        <p data-i18n="footerDescription">
+          ارتدِ هويتك. اصنع أسلوبك.
+        </p>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h4 data-i18n="quickLinks">روابط سريعة</h4>
+
+        <a href="#home" data-i18n="home">الرئيسية</a>
+
+        <a href="#shop" data-i18n="shop">المتجر</a>
+
+        <a href="#customize" data-i18n="customize">صمم قميصك</a>
+
+        <a href="#about" data-i18n="about">من نحن</a>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h4 data-i18n="customerService">خدمة العملاء</h4>
+
+        <a href="mailto:contact@elcarthagi.com">Email</a>
+
+        <a href="https://www.instagram.com/elcarthagi/" target="_blank" rel="noopener">Instagram</a>
+
+        <a href="https://www.tiktok.com/@elcarthagi" target="_blank" rel="noopener">TikTok</a>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © <span id="currentYear">2026</span> ELCARTHAGI.
+        <span data-i18n="rights">جميع الحقوق محفوظة.</span>
+      </p>
+
+      <p>WEAR YOUR IDENTITY.</p>
+
+    </div>
+
   </footer>
 
-  <script src="js/script.js"></script>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    ↑
+  </button>
+
 </body>
 </html>
