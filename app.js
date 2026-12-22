@@ -1,1349 +1,1069 @@
 
-/* ==========================================
-   ELCARTHAGI
-   PREMIUM STREETWEAR — APPLICATION
-========================================== */
+/* =====================================================
+   ELCARTHAGI — STORE APPLICATION
+   Images: images/img1.jpg ... images/img9.jpg
+   ===================================================== */
 
 "use strict";
 
-/* ==========================================
-   CONFIGURATION
-========================================== */
+/* =====================================================
+   1. STORE SETTINGS
+===================================================== */
 
-const CONFIG = window.ELCARTHAGI_CONFIG || {};
-
-const STORAGE = {
-  cart: "elcarthagi_cart",
-  orders: "elcarthagi_orders",
-  language: "elcarthagi_language"
+const STORE = {
+  currency: "TND",
+  storageCart: "elcarthagi_cart",
+  storageOrders: "elcarthagi_orders",
+  storageLanguage: "elcarthagi_language",
+  whatsappNumber: "" // أضف رقم واتساب المتجر لاحقاً مع رمز الدولة
 };
 
-const CURRENCY = "TND";
-const PRODUCTS_PER_PAGE = 8;
-
 /*
-  Replace demo products with your real products.
-  Use real product photos and actual prices before launch.
+  ضع أسماء المنتجات وأسعارها الحقيقية هنا.
+  price: null يعني أن السعر لم يُحدد بعد.
 */
 
 const PRODUCTS = [
   {
-    id: "ELC001",
-    name: "Classic Identity Tee",
+    id: "EC001",
+    name: "ELCARTHAGI T-Shirt 01",
+    nameAr: "تيشيرت ELCARTHAGI 01",
     category: "tshirts",
-    price: 45,
-    image: "",
-    badge: "ESSENTIAL",
-    description: "Classic streetwear t-shirt"
+    price: null,
+    image: "images/img4.jpg",
+    description: "ELCARTHAGI streetwear collection.",
+    descriptionAr: "من مجموعة ELCARTHAGI."
   },
   {
-    id: "ELC002",
-    name: "Carthage Edition",
+    id: "EC002",
+    name: "ELCARTHAGI T-Shirt 02",
+    nameAr: "تيشيرت ELCARTHAGI 02",
     category: "tshirts",
-    price: 55,
-    image: "",
-    badge: "NEW",
-    description: "Inspired by Carthaginian heritage"
+    price: null,
+    image: "images/img5.jpg",
+    description: "Designed for everyday streetwear.",
+    descriptionAr: "تصميم مستوحى من ثقافة الشارع."
   },
   {
-    id: "ELC003",
-    name: "Urban Training Set",
+    id: "EC003",
+    name: "ELCARTHAGI T-Shirt 03",
+    nameAr: "تيشيرت ELCARTHAGI 03",
+    category: "tshirts",
+    price: null,
+    image: "images/img6.jpg",
+    description: "Discover the ELCARTHAGI identity.",
+    descriptionAr: "اكتشف هوية ELCARTHAGI."
+  },
+  {
+    id: "EC004",
+    name: "ELCARTHAGI Sportswear 01",
+    nameAr: "ملابس رياضية 01",
     category: "sportswear",
-    price: 85,
-    image: "",
-    badge: "SPORT",
-    description: "Modern sportswear"
+    price: null,
+    image: "images/img7.jpg",
+    description: "Sportswear collection.",
+    descriptionAr: "من مجموعة الملابس الرياضية."
   },
   {
-    id: "ELC004",
-    name: "Essential Hoodie",
+    id: "EC005",
+    name: "ELCARTHAGI Hoodie 01",
+    nameAr: "هودي ELCARTHAGI 01",
     category: "hoodies",
-    price: 95,
-    image: "",
-    badge: "",
-    description: "Premium everyday hoodie"
+    price: null,
+    image: "images/img8.jpg",
+    description: "Premium streetwear hoodie.",
+    descriptionAr: "هودي من مجموعة الملابس العصرية."
   },
   {
-    id: "ELC005",
-    name: "Minimal Street Tee",
-    category: "tshirts",
-    price: 49,
-    image: "",
-    badge: "",
-    description: "Minimal everyday design"
-  },
-  {
-    id: "ELC006",
-    name: "Performance Training Tee",
-    category: "sportswear",
-    price: 60,
-    image: "",
-    badge: "SPORT",
-    description: "Performance-inspired design"
-  },
-  {
-    id: "ELC007",
-    name: "Everyday Cap",
-    category: "accessories",
-    price: 35,
-    image: "",
-    badge: "",
-    description: "Streetwear accessory"
-  },
-  {
-    id: "ELC008",
-    name: "Custom Identity Tee",
-    category: "custom",
-    price: 65,
-    image: "",
-    badge: "CUSTOM",
-    description: "Personalized t-shirt"
+    id: "EC006",
+    name: "ELCARTHAGI Collection 01",
+    nameAr: "مجموعة ELCARTHAGI 01",
+    category: "collections",
+    price: null,
+    image: "images/img9.jpg",
+    description: "Selected ELCARTHAGI collection.",
+    descriptionAr: "من مختارات مجموعة ELCARTHAGI."
   }
 ];
 
-/* ==========================================
-   TRANSLATIONS
-========================================== */
 
-const TRANSLATIONS = {
+/* =====================================================
+   2. TRANSLATIONS
+===================================================== */
+
+const TEXT = {
   en: {
-    announcement: "DISCOVER THE NEW ELCARTHAGI COLLECTION",
     home: "Home",
     shop: "Shop",
     collections: "Collections",
-    customize: "Customize",
-    collaborations: "Collaborations",
-    about: "Our Story",
-
-    searchPlaceholder: "Search products...",
-
-    heroLabel: "ROOTED IN HISTORY. MADE FOR TODAY.",
-    heroTitle: "WEAR YOUR IDENTITY.",
-    heroDescription: "More than clothing. A statement of culture, individuality and modern expression.",
-    shopNow: "EXPLORE COLLECTION",
-    designNow: "CREATE YOUR DESIGN",
-
-    categoriesTitle: "Find Your Style",
-    categoriesDescription: "Discover pieces made to express who you are.",
-    tshirts: "T-Shirts",
-    sportswear: "Sportswear",
-    customTshirts: "Custom Designs",
-    hoodies: "Hoodies",
-    accessories: "Accessories",
-
-    shopTitle: "Latest Collection",
-    shopDescription: "Explore our latest pieces.",
-    all: "All",
-    sortDefault: "Featured",
-    priceLow: "Price: Low to High",
-    priceHigh: "Price: High to Low",
-    newest: "Newest",
-    loadMore: "LOAD MORE",
-
-    customTitle: "Create Your Own",
-    customDescription: "Turn your idea into a personal design.",
-    chooseColor: "Choose Color",
-    chooseSize: "Choose Size",
-    uploadDesign: "Upload Your Design",
-    addText: "Add Text",
-    designPosition: "Design Position",
-    addCustomCart: "ADD CUSTOM DESIGN TO BAG",
-
-    collabTitle: "Ideas Have No Borders.",
-    collabDescription: "We believe in creativity, community and meaningful collaborations.",
-    collabText: "Artists, designers and creators — let's build something together.",
-    contactUs: "LET'S COLLABORATE",
-
-    aboutTitle: "Inspired by Carthage.",
-    aboutDescription: "ELCARTHAGI brings heritage and contemporary streetwear together. A brand built around identity, creativity and self-expression.",
-
-    newsletterTitle: "Be Part of the Story.",
-    newsletterDescription: "Get updates about new collections and releases.",
-    subscribe: "SUBSCRIBE",
-
-    cartTitle: "Your Bag",
-    emptyCart: "Your bag is empty.",
-    total: "Total",
-    shippingNote: "Shipping calculated separately.",
-    checkout: "PROCEED TO CHECKOUT",
-
-    checkoutTitle: "Complete Your Order",
-    fullName: "Full Name",
-    phone: "Phone Number",
-    email: "Email",
-    address: "Address",
-    city: "City",
-    notes: "Order Notes",
-    paymentTitle: "Payment Method",
-    orderTotal: "Order Total",
-    placeOrder: "CONFIRM ORDER",
-    secureNote: "Payment will be processed through the official payment channel once connected.",
-
-    successTitle: "Thank You!",
-    successDescription: "Your order has been received.",
-    orderNumber: "Order Number:",
-    continueShopping: "CONTINUE SHOPPING",
-
-    footerDescription: "Rooted in heritage. Designed for today.",
-    quickLinks: "Explore",
-    customerService: "Connect",
-    rights: "ALL RIGHTS RESERVED.",
-
-    addToCart: "ADD TO BAG",
-    added: "ADDED TO BAG",
-    remove: "REMOVE",
+    about: "About",
+    contact: "Contact",
+    search: "Search products...",
+    add: "ADD TO CART",
+    view: "VIEW PRODUCT",
+    outOfPrice: "Price to be announced",
+    selectSize: "Select size",
     quantity: "Quantity",
-    outOfStock: "Unavailable",
-    emptySearch: "No products found.",
-    newsletterNotConnected: "Newsletter service is not connected yet.",
-    cartEmptyAlert: "Your bag is empty.",
-    orderError: "Something went wrong. Please try again.",
-    orderSavedLocal: "Order saved on this device only. It has not been sent to the store.",
-    orderSent: "Your order has been sent to the store.",
-    invalidPhone: "Please enter a valid phone number.",
-    designRequired: "Please upload a design or enter custom text.",
-    requiredFields: "Please complete all required fields.",
-    supabaseError: "Could not send the order. Please try again.",
-    customProduct: "Custom T-Shirt",
-    color: "Color",
+    cart: "Your Shopping Bag",
+    emptyCart: "Your shopping bag is empty.",
+    subtotal: "Subtotal",
+    checkout: "PROCEED TO CHECKOUT",
+    continue: "Continue shopping",
+    remove: "Remove",
+    product: "Product",
     size: "Size",
-    design: "Design",
-    position: "Position",
-    center: "Center",
-    left: "Left Chest",
-    back: "Back",
-    black: "Black",
-    white: "White",
-    grey: "Grey",
-    beige: "Beige"
+    total: "Total",
+    customer: "Customer information",
+    fullName: "Full name",
+    phone: "Phone number",
+    email: "Email address",
+    address: "Full address",
+    city: "City",
+    notes: "Order notes (optional)",
+    payment: "Payment method",
+    d17: "D17",
+    flouci: "Flouci",
+    confirm: "CONFIRM ORDER",
+    success: "Thank you for your order!",
+    successText: "Your order has been recorded.",
+    reference: "Order reference",
+    required: "Please complete all required fields.",
+    priceMissing: "Please add the product prices before checkout.",
+    chooseSize: "Please select a size.",
+    orderEmpty: "Your cart is empty.",
+    orderError: "Something went wrong. Please try again.",
+    currency: "TND",
+    all: "All products",
+    noProducts: "No products found.",
+    new: "NEW",
+    filter: "FILTER",
+    sort: "Sort by",
+    featured: "Featured",
+    lowHigh: "Price: Low to High",
+    highLow: "Price: High to Low",
+    newest: "Newest",
+    orderNumber: "Order number"
   },
 
   ar: {
-    announcement: "اكتشفوا مجموعة ELCARTHAGI الجديدة",
     home: "الرئيسية",
     shop: "المتجر",
     collections: "المجموعات",
-    customize: "خصص تصميمك",
-    collaborations: "التعاونات",
-    about: "قصتنا",
-
-    searchPlaceholder: "ابحث عن المنتجات...",
-
-    heroLabel: "جذور من التاريخ. تصميم للحاضر.",
-    heroTitle: "ارتدِ هويتك.",
-    heroDescription: "ليست مجرد ملابس، بل تعبير عن الثقافة والهوية والأسلوب العصري.",
-    shopNow: "اكتشف المجموعة",
-    designNow: "اصنع تصميمك",
-
-    categoriesTitle: "اكتشف أسلوبك",
-    categoriesDescription: "قطع تعبر عن شخصيتك.",
-    tshirts: "قمصان",
-    sportswear: "ملابس رياضية",
-    customTshirts: "تصاميم مخصصة",
-    hoodies: "هوديز",
-    accessories: "إكسسوارات",
-
-    shopTitle: "أحدث المجموعة",
-    shopDescription: "اكتشف أحدث منتجاتنا.",
-    all: "الكل",
-    sortDefault: "المميزة",
-    priceLow: "السعر: من الأقل",
-    priceHigh: "السعر: من الأعلى",
-    newest: "الأحدث",
-    loadMore: "عرض المزيد",
-
-    customTitle: "اصنع تصميمك الخاص",
-    customDescription: "حوّل فكرتك إلى تصميم شخصي.",
-    chooseColor: "اختر اللون",
-    chooseSize: "اختر المقاس",
-    uploadDesign: "ارفع تصميمك",
-    addText: "أضف نصاً",
-    designPosition: "مكان التصميم",
-    addCustomCart: "أضف التصميم إلى السلة",
-
-    collabTitle: "الإبداع بلا حدود.",
-    collabDescription: "نؤمن بالإبداع والمجتمع والتعاون الحقيقي.",
-    collabText: "فنانون ومصممون ومبدعون، لنبنِ شيئاً معاً.",
-    contactUs: "تعاون معنا",
-
-    aboutTitle: "مستوحاة من قرطاج.",
-    aboutDescription: "تجمع ELCARTHAGI بين التراث والملابس العصرية. علامة مبنية على الهوية والإبداع والتعبير عن الذات.",
-
-    newsletterTitle: "كن جزءاً من الحكاية.",
-    newsletterDescription: "احصل على آخر أخبار المجموعات والإصدارات.",
-    subscribe: "اشترك",
-
-    cartTitle: "سلة المشتريات",
-    emptyCart: "سلتك فارغة.",
-    total: "المجموع",
-    shippingNote: "يتم احتساب التوصيل بشكل منفصل.",
-    checkout: "إتمام الطلب",
-
-    checkoutTitle: "أكمل طلبك",
+    about: "من نحن",
+    contact: "اتصل بنا",
+    search: "ابحث عن منتج...",
+    add: "أضف إلى السلة",
+    view: "عرض المنتج",
+    outOfPrice: "السعر سيحدد لاحقاً",
+    selectSize: "اختر المقاس",
+    quantity: "الكمية",
+    cart: "سلة المشتريات",
+    emptyCart: "سلة المشتريات فارغة.",
+    subtotal: "المجموع",
+    checkout: "متابعة الشراء",
+    continue: "مواصلة التسوق",
+    remove: "حذف",
+    product: "المنتج",
+    size: "المقاس",
+    total: "الإجمالي",
+    customer: "معلومات الحريف",
     fullName: "الاسم الكامل",
     phone: "رقم الهاتف",
     email: "البريد الإلكتروني",
-    address: "العنوان",
+    address: "العنوان الكامل",
     city: "المدينة",
-    notes: "ملاحظات الطلب",
-    paymentTitle: "طريقة الدفع",
-    orderTotal: "المجموع النهائي",
-    placeOrder: "تأكيد الطلب",
-    secureNote: "سيتم الدفع عبر القناة الرسمية بعد ربط خدمة الدفع.",
-
-    successTitle: "شكراً لك!",
-    successDescription: "تم استلام طلبك.",
-    orderNumber: "رقم الطلب:",
-    continueShopping: "مواصلة التسوق",
-
-    footerDescription: "جذور من التراث. تصميم للحاضر.",
-    quickLinks: "اكتشف",
-    customerService: "تواصل معنا",
-    rights: "جميع الحقوق محفوظة.",
-
-    addToCart: "أضف إلى السلة",
-    added: "تمت الإضافة",
-    remove: "حذف",
-    quantity: "الكمية",
-    outOfStock: "غير متوفر",
-    emptySearch: "لم يتم العثور على منتجات.",
-    newsletterNotConnected: "خدمة النشرة البريدية غير مربوطة بعد.",
-    cartEmptyAlert: "السلة فارغة.",
-    orderError: "حدث خطأ. حاول مجدداً.",
-    orderSavedLocal: "تم حفظ الطلب على هذا الجهاز فقط، ولم يتم إرساله إلى المتجر.",
-    orderSent: "تم إرسال طلبك إلى المتجر.",
-    invalidPhone: "يرجى إدخال رقم هاتف صحيح.",
-    designRequired: "يرجى رفع تصميم أو كتابة نص.",
-    requiredFields: "يرجى إكمال البيانات المطلوبة.",
-    supabaseError: "تعذر إرسال الطلب. حاول مجدداً.",
-    customProduct: "قميص بتصميم خاص",
-    color: "اللون",
-    size: "المقاس",
-    design: "التصميم",
-    position: "المكان",
-    center: "الوسط",
-    left: "جهة الصدر",
-    back: "الخلف",
-    black: "أسود",
-    white: "أبيض",
-    grey: "رمادي",
-    beige: "بيج"
+    notes: "ملاحظات الطلب (اختياري)",
+    payment: "طريقة الدفع",
+    d17: "D17",
+    flouci: "Flouci",
+    confirm: "تأكيد الطلب",
+    success: "شكراً على طلبك!",
+    successText: "تم تسجيل طلبك.",
+    reference: "مرجع الطلب",
+    required: "يرجى ملء جميع المعلومات المطلوبة.",
+    priceMissing: "يرجى إضافة أسعار المنتجات قبل تأكيد الطلب.",
+    chooseSize: "يرجى اختيار المقاس.",
+    orderEmpty: "سلة المشتريات فارغة.",
+    orderError: "حدث خطأ. حاول مرة أخرى.",
+    currency: "د.ت",
+    all: "كل المنتجات",
+    noProducts: "لا توجد منتجات.",
+    new: "جديد",
+    filter: "تصفية",
+    sort: "ترتيب حسب",
+    featured: "المميزة",
+    lowHigh: "السعر: من الأقل للأعلى",
+    highLow: "السعر: من الأعلى للأقل",
+    newest: "الأحدث",
+    orderNumber: "رقم الطلب"
   }
 };
 
-/* ==========================================
-   HELPERS
-========================================== */
 
-const $ = (selector, root = document) =>
-  root.querySelector(selector);
+/* =====================================================
+   3. HELPERS
+===================================================== */
 
-const $$ = (selector, root = document) =>
-  [...root.querySelectorAll(selector)];
+const $ = (selector, parent = document) =>
+  parent.querySelector(selector);
 
-function getStorage(key, fallback) {
+const $$ = (selector, parent = document) =>
+  [...parent.querySelectorAll(selector)];
+
+let language =
+  localStorage.getItem(STORE.storageLanguage) || "ar";
+
+let cart = loadStorage(STORE.storageCart, []);
+let activeProduct = null;
+let activeCategory = "all";
+let currentSlide = 0;
+
+function loadStorage(key, fallback) {
   try {
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : fallback;
+    return JSON.parse(localStorage.getItem(key)) || fallback;
   } catch {
     return fallback;
   }
 }
 
-function setStorage(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch (error) {
-    console.error("Storage error:", error);
-  }
+function saveStorage(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
 }
 
-function escapeHTML(value = "") {
-  return String(value).replace(/[&<>"']/g, character => ({
+function t(key) {
+  return TEXT[language][key] || key;
+}
+
+function money(value) {
+  if (value === null || value === undefined) {
+    return t("outOfPrice");
+  }
+
+  return `${Number(value).toFixed(2)} ${t("currency")}`;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
     "'": "&#039;"
-  })[character]);
+  })[char]);
 }
 
-function formatPrice(price) {
-  return `${Number(price).toFixed(3)} ${CURRENCY}`;
+function getProduct(id) {
+  return PRODUCTS.find(product => product.id === id);
 }
 
-function createOrderNumber() {
-  return "ELC-" + Date.now().toString().slice(-9);
+function getProductName(product) {
+  return language === "ar" ? product.nameAr : product.name;
 }
 
-function notify(message) {
-  alert(message);
+function getProductDescription(product) {
+  return language === "ar"
+    ? product.descriptionAr
+    : product.description;
 }
 
-function translate(key) {
-  return TRANSLATIONS[state.language]?.[key] ||
-         TRANSLATIONS.en[key] ||
-         key;
+function scrollToShop() {
+  $("#shop")?.scrollIntoView({ behavior: "smooth" });
 }
 
-/* ==========================================
-   APPLICATION STATE
-========================================== */
 
-const state = {
-  language: getStorage(STORAGE.language, "en"),
-  cart: getStorage(STORAGE.cart, []),
-  filter: "all",
-  search: "",
-  sort: "default",
-  visibleProducts: PRODUCTS_PER_PAGE,
-  designImage: null
-};
-
-/* ==========================================
-   LANGUAGE
-========================================== */
+/* =====================================================
+   4. LANGUAGE SWITCHING
+===================================================== */
 
 function applyLanguage() {
-  const lang = state.language;
-  const dictionary = TRANSLATIONS[lang];
-
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.body.dir = lang === "ar" ? "rtl" : "ltr";
-
-  const languageButton = $("#languageToggle");
-
-  if (languageButton) {
-    languageButton.textContent = lang === "en" ? "AR" : "EN";
-  }
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
 
   $$("[data-i18n]").forEach(element => {
     const key = element.dataset.i18n;
 
-    if (dictionary[key]) {
-      element.textContent = dictionary[key];
+    if (TEXT[language][key]) {
+      element.textContent = TEXT[language][key];
     }
   });
 
   $$("[data-i18n-placeholder]").forEach(element => {
     const key = element.dataset.i18nPlaceholder;
 
-    if (dictionary[key]) {
-      element.placeholder = dictionary[key];
+    if (TEXT[language][key]) {
+      element.placeholder = TEXT[language][key];
     }
   });
+
+  const languageButton = $("#languageToggle");
+
+  if (languageButton) {
+    languageButton.textContent = language === "ar" ? "EN" : "AR";
+  }
 
   renderProducts();
   renderCart();
+
+  if (activeProduct) {
+    openProduct(activeProduct.id, false);
+  }
+
+  updateHeroPagination();
 }
 
 function toggleLanguage() {
-  state.language = state.language === "en" ? "ar" : "en";
+  language = language === "ar" ? "en" : "ar";
 
-  setStorage(STORAGE.language, state.language);
+  localStorage.setItem(STORE.storageLanguage, language);
   applyLanguage();
 }
 
-/* ==========================================
-   MOBILE NAVIGATION
-========================================== */
+$("#languageToggle")?.addEventListener("click", toggleLanguage);
 
-function setupNavigation() {
-  const menuToggle = $("#menuToggle");
-  const mainNav = $("#mainNav");
 
-  if (!menuToggle || !mainNav) return;
+/* =====================================================
+   5. HERO GALLERY
+===================================================== */
 
-  menuToggle.addEventListener("click", () => {
-    mainNav.classList.toggle("active");
-    menuToggle.classList.toggle("active");
+function setupGallery() {
+  const gallery = $("#heroGallery");
+  if (!gallery) return;
 
-    menuToggle.setAttribute(
-      "aria-expanded",
-      mainNav.classList.contains("active")
-    );
-  });
+  const slides = $$(".hero-slide", gallery);
 
-  $$(".main-nav a").forEach(link => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("active");
-      menuToggle.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
-    });
-  });
-}
+  if (!slides.length) return;
 
-/* ==========================================
-   SEARCH
-========================================== */
+  slides.forEach((slide, index) => {
+    const image = $("img", slide);
 
-function setupSearch() {
-  const searchToggle = $("#searchToggle");
-  const searchSection = $("#searchSection");
-  const searchClose = $("#searchClose");
-  const searchInput = $("#searchInput");
-
-  if (!searchToggle || !searchSection) return;
-
-  searchToggle.addEventListener("click", () => {
-    searchSection.hidden = false;
-    searchInput?.focus();
-  });
-
-  searchClose?.addEventListener("click", () => {
-    searchSection.hidden = true;
-
-    if (searchInput) {
-      searchInput.value = "";
-      state.search = "";
-      renderProducts();
+    if (image && !image.getAttribute("src")) {
+      image.src = `images/img${index + 1}.jpg`;
     }
+
+    slide.classList.toggle("active", index === 0);
   });
 
-  searchInput?.addEventListener("input", event => {
-    state.search = event.target.value.trim().toLowerCase();
-    state.visibleProducts = PRODUCTS_PER_PAGE;
-    renderProducts();
-  });
-}
+  currentSlide = 0;
+  updateHeroPagination();
 
-/* ==========================================
-   PRODUCTS
-========================================== */
+  const previous = $("#heroPrevious");
+  const next = $("#heroNext");
 
-function getFilteredProducts() {
-  let products = [...PRODUCTS];
+  previous?.addEventListener("click", () => changeSlide(-1));
+  next?.addEventListener("click", () => changeSlide(1));
 
-  if (state.filter !== "all") {
-    products = products.filter(
-      product => product.category === state.filter
-    );
-  }
+  const pagination = $("#heroPagination");
 
-  if (state.search) {
-    products = products.filter(product => {
-      const searchable = [
-        product.name,
-        product.category,
-        product.description
-      ].join(" ").toLowerCase();
+  if (pagination && !pagination.children.length) {
+    slides.forEach((_, index) => {
+      const button = document.createElement("button");
 
-      return searchable.includes(state.search);
+      button.type = "button";
+      button.setAttribute("aria-label", `Slide ${index + 1}`);
+
+      button.addEventListener("click", () => {
+        currentSlide = index;
+        showSlide();
+      });
+
+      pagination.appendChild(button);
     });
   }
 
-  if (state.sort === "price-low") {
-    products.sort((a, b) => a.price - b.price);
+  if (slides.length > 1) {
+    setInterval(() => changeSlide(1), 5000);
   }
-
-  if (state.sort === "price-high") {
-    products.sort((a, b) => b.price - a.price);
-  }
-
-  if (state.sort === "newest") {
-    products.reverse();
-  }
-
-  return products;
 }
 
-function renderProducts() {
-  const grid = $("#productsGrid");
-  const loadMore = $("#loadMoreProducts");
+function changeSlide(direction) {
+  const slides = $$(".hero-slide", $("#heroGallery"));
+  if (!slides.length) return;
 
+  currentSlide =
+    (currentSlide + direction + slides.length) % slides.length;
+
+  showSlide();
+}
+
+function showSlide() {
+  const slides = $$(".hero-slide", $("#heroGallery"));
+
+  slides.forEach((slide, index) => {
+    slide.classList.toggle("active", index === currentSlide);
+  });
+
+  updateHeroPagination();
+}
+
+function updateHeroPagination() {
+  const pagination = $("#heroPagination");
+  if (!pagination) return;
+
+  [...pagination.children].forEach((button, index) => {
+    button.classList.toggle("active", index === currentSlide);
+  });
+}
+
+
+/* =====================================================
+   6. PRODUCT CATALOG
+===================================================== */
+
+function renderProducts(list = PRODUCTS) {
+  const grid = $("#productGrid");
   if (!grid) return;
 
-  const products = getFilteredProducts();
-  const visible = products.slice(0, state.visibleProducts);
+  const searchValue =
+    ($("#searchInput")?.value || "").trim().toLowerCase();
 
-  if (!visible.length) {
+  let filtered = [...list];
+
+  if (activeCategory !== "all") {
+    filtered = filtered.filter(
+      product => product.category === activeCategory
+    );
+  }
+
+  if (searchValue) {
+    filtered = filtered.filter(product => {
+      const searchable = [
+        product.name,
+        product.nameAr,
+        product.category,
+        product.id
+      ].join(" ").toLowerCase();
+
+      return searchable.includes(searchValue);
+    });
+  }
+
+  const sort = $("#sortProducts")?.value;
+
+  if (sort === "low-high") {
+    filtered.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+  }
+
+  if (sort === "high-low") {
+    filtered.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+  }
+
+  if (!filtered.length) {
     grid.innerHTML = `
-      <p class="empty-products">
-        ${escapeHTML(translate("emptySearch"))}
-      </p>
+      <div class="no-products">
+        <h3>${t("noProducts")}</h3>
+      </div>
     `;
+  } else {
+    grid.innerHTML = filtered.map(product => `
+      <article class="product-card" data-product="${escapeHTML(product.id)}">
 
-    if (loadMore) loadMore.hidden = true;
+        <button
+          class="product-image"
+          type="button"
+          data-open-product="${escapeHTML(product.id)}"
+          aria-label="${escapeHTML(getProductName(product))}"
+        >
+          <img
+            src="${escapeHTML(product.image)}"
+            alt="${escapeHTML(getProductName(product))}"
+            loading="lazy"
+            onerror="this.style.opacity='0.15'"
+          >
+
+          <span class="product-badge">${t("new")}</span>
+        </button>
+
+        <div class="product-info">
+          <div>
+            <h3>${escapeHTML(getProductName(product))}</h3>
+
+            <p>${escapeHTML(product.category)}</p>
+
+            <strong class="product-price">
+              ${money(product.price)}
+            </strong>
+          </div>
+
+          <button
+            class="product-action"
+            type="button"
+            data-open-product="${escapeHTML(product.id)}"
+            aria-label="${t("view")}"
+          >+</button>
+        </div>
+
+      </article>
+    `).join("");
+  }
+
+  const count = $("#productsCount");
+
+  if (count) {
+    count.textContent = `${filtered.length} ${t("product")}`;
+  }
+}
+
+$("#productGrid")?.addEventListener("click", event => {
+  const button = event.target.closest("[data-open-product]");
+  if (!button) return;
+
+  openProduct(button.dataset.openProduct);
+});
+
+
+/* =====================================================
+   7. CATEGORY FILTERS
+===================================================== */
+
+$("#categoryFilters")?.addEventListener("click", event => {
+  const button = event.target.closest("[data-filter]");
+  if (!button) return;
+
+  activeCategory = button.dataset.filter || "all";
+
+  $$("[data-filter]", $("#categoryFilters")).forEach(item => {
+    item.classList.toggle("active", item === button);
+  });
+
+  renderProducts();
+});
+
+$$("[data-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.filter || "all";
+    renderProducts();
+  });
+});
+
+
+/* =====================================================
+   8. SEARCH
+===================================================== */
+
+$("#searchToggle")?.addEventListener("click", () => {
+  const panel = $("#searchPanel");
+
+  if (!panel) return;
+
+  panel.hidden = !panel.hidden;
+
+  if (!panel.hidden) {
+    $("#searchInput")?.focus();
+  }
+});
+
+$("#closeSearch")?.addEventListener("click", () => {
+  const panel = $("#searchPanel");
+  if (panel) panel.hidden = true;
+});
+
+$("#searchInput")?.addEventListener("input", () => {
+  renderProducts();
+});
+
+$("#searchForm")?.addEventListener("submit", event => {
+  event.preventDefault();
+  scrollToShop();
+
+  const panel = $("#searchPanel");
+  if (panel) panel.hidden = true;
+});
+
+
+/* =====================================================
+   9. SORTING
+===================================================== */
+
+$("#sortProducts")?.addEventListener("change", () => {
+  renderProducts();
+});
+
+
+/* =====================================================
+   10. PRODUCT DETAILS MODAL
+===================================================== */
+
+function openProduct(id, showModal = true) {
+  const product = getProduct(id);
+  if (!product) return;
+
+  activeProduct = product;
+
+  const modal = $("#productModal");
+  if (!modal) return;
+
+  const image = $("#modalProductImage");
+  const name = $("#modalProductName");
+  const price = $("#modalProductPrice");
+  const description = $("#modalProductDescription");
+
+  if (image) {
+    image.src = product.image;
+    image.alt = getProductName(product);
+  }
+
+  if (name) name.textContent = getProductName(product);
+  if (price) price.textContent = money(product.price);
+
+  if (description) {
+    description.textContent = getProductDescription(product);
+  }
+
+  const sizeSelect = $("#productSize");
+
+  if (sizeSelect) {
+    sizeSelect.value = "";
+  }
+
+  const quantityInput = $("#productQuantity");
+
+  if (quantityInput) {
+    quantityInput.value = 1;
+  }
+
+  modal.hidden = !showModal;
+}
+
+function closeProductModal() {
+  const modal = $("#productModal");
+  if (modal) modal.hidden = true;
+
+  activeProduct = null;
+}
+
+$("#productModal")?.addEventListener("click", event => {
+  if (
+    event.target === $("#productModal") ||
+    event.target.closest(".modal-close")
+  ) {
+    closeProductModal();
+  }
+});
+
+
+/* =====================================================
+   11. SHOPPING CART
+===================================================== */
+
+function addToCart(product, size, quantity = 1) {
+  if (!product) return;
+
+  if (product.price === null || Number(product.price) <= 0) {
+    alert(t("priceMissing"));
     return;
   }
 
-  grid.innerHTML = visible.map(product => {
-    const imageHTML = product.image
-      ? `<img src="${escapeHTML(product.image)}"
-              alt="${escapeHTML(product.name)}"
-              loading="lazy">`
-      : `<div class="product-placeholder">ELCARTHAGI</div>`;
+  if (!size) {
+    alert(t("chooseSize"));
+    return;
+  }
+
+  const existing = cart.find(item =>
+    item.id === product.id && item.size === size
+  );
+
+  if (existing) {
+    existing.quantity += quantity;
+  } else {
+    cart.push({
+      id: product.id,
+      size,
+      quantity,
+      price: Number(product.price)
+    });
+  }
+
+  saveStorage(STORE.storageCart, cart);
+  renderCart();
+  closeProductModal();
+  openCart();
+}
+
+$("#addToCartButton")?.addEventListener("click", () => {
+  if (!activeProduct) return;
+
+  const size = $("#productSize")?.value || "";
+  const quantity = Math.max(
+    1,
+    parseInt($("#productQuantity")?.value || "1", 10)
+  );
+
+  addToCart(activeProduct, size, quantity);
+});
+
+function cartSubtotal() {
+  return cart.reduce((sum, item) => {
+    return sum + item.price * item.quantity;
+  }, 0);
+}
+
+function renderCart() {
+  const container = $("#cartItems");
+  if (!container) return;
+
+  const count = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
+  const countElement = $("#cartCount");
+  if (countElement) countElement.textContent = count;
+
+  const empty = $("#cartEmpty");
+  const footer = $("#cartFooter");
+
+  if (!cart.length) {
+    container.innerHTML = "";
+
+    if (empty) empty.hidden = false;
+    if (footer) footer.hidden = true;
+
+    updateCheckoutSummary();
+    return;
+  }
+
+  if (empty) empty.hidden = true;
+  if (footer) footer.hidden = false;
+
+  container.innerHTML = cart.map((item, index) => {
+    const product = getProduct(item.id);
+    if (!product) return "";
 
     return `
-      <article class="product-card">
-        <div class="product-image">
-          ${product.badge
-            ? `<span class="product-badge">${escapeHTML(product.badge)}</span>`
-            : ""}
-          ${imageHTML}
+      <article class="cart-item">
+
+        <img
+          src="${escapeHTML(product.image)}"
+          alt="${escapeHTML(getProductName(product))}"
+        >
+
+        <div>
+          <h4>${escapeHTML(getProductName(product))}</h4>
+
+          <p>${t("size")}: ${escapeHTML(item.size)}</p>
+
+          <p>${t("quantity")}: ${item.quantity}</p>
+
+          <strong class="cart-item-price">
+            ${money(item.price * item.quantity)}
+          </strong>
+
+          <button
+            type="button"
+            class="cart-item-remove"
+            data-remove-cart="${index}"
+          >${t("remove")}</button>
         </div>
 
-        <div class="product-info">
-          <p class="product-category">
-            ${escapeHTML(translate(product.category))}
-          </p>
-
-          <h3 class="product-title">
-            ${escapeHTML(product.name)}
-          </h3>
-
-          <p class="product-price">
-            ${formatPrice(product.price)}
-          </p>
-
-          <div class="product-actions">
-            <button
-              class="product-add-btn"
-              data-add-product="${escapeHTML(product.id)}"
-              type="button">
-              ${escapeHTML(translate("addToCart"))}
-            </button>
-          </div>
-        </div>
       </article>
     `;
   }).join("");
 
-  if (loadMore) {
-    loadMore.hidden = products.length <= state.visibleProducts;
-    loadMore.textContent = translate("loadMore");
-  }
+  const subtotal = $("#cartSubtotal");
+  if (subtotal) subtotal.textContent = money(cartSubtotal());
+
+  updateCheckoutSummary();
 }
 
-function setupProductFilters() {
-  $$(".filter-btn").forEach(button => {
-    button.addEventListener("click", () => {
-      state.filter = button.dataset.filter;
-      state.visibleProducts = PRODUCTS_PER_PAGE;
+$("#cartItems")?.addEventListener("click", event => {
+  const button = event.target.closest("[data-remove-cart]");
+  if (!button) return;
 
-      $$(".filter-btn").forEach(btn => {
-        btn.classList.toggle("active", btn === button);
-      });
+  const index = Number(button.dataset.removeCart);
 
-      renderProducts();
-    });
-  });
+  cart.splice(index, 1);
 
-  $$("[data-category-filter]").forEach(button => {
-    button.addEventListener("click", () => {
-      state.filter = button.dataset.categoryFilter;
-      state.visibleProducts = PRODUCTS_PER_PAGE;
-
-      $$(".filter-btn").forEach(btn => {
-        btn.classList.toggle(
-          "active",
-          btn.dataset.filter === state.filter
-        );
-      });
-
-      $("#shop")?.scrollIntoView({ behavior: "smooth" });
-      renderProducts();
-    });
-  });
-
-  $("#sortProducts")?.addEventListener("change", event => {
-    state.sort = event.target.value;
-    renderProducts();
-  });
-
-  $("#loadMoreProducts")?.addEventListener("click", () => {
-    state.visibleProducts += PRODUCTS_PER_PAGE;
-    renderProducts();
-  });
-
-  $("#productsGrid")?.addEventListener("click", event => {
-    const button = event.target.closest("[data-add-product]");
-
-    if (!button) return;
-
-    addToCart(button.dataset.addProduct);
-  });
-}
-
-/* ==========================================
-   SHOPPING CART
-========================================== */
-
-function saveCart() {
-  setStorage(STORAGE.cart, state.cart);
-}
-
-function addToCart(productId, customData = null) {
-  let product;
-
-  if (customData) {
-    product = {
-      id: productId,
-      name: translate("customProduct"),
-      category: "custom",
-      price: customData.price,
-      image: "",
-      custom: customData
-    };
-  } else {
-    product = PRODUCTS.find(item => item.id === productId);
-  }
-
-  if (!product) return;
-
-  const existing = state.cart.find(
-    item => item.cartId === productId
-  );
-
-  if (existing && !customData) {
-    existing.quantity += 1;
-  } else {
-    state.cart.push({
-      cartId: productId,
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      image: product.image || "",
-      quantity: 1,
-      custom: customData
-    });
-  }
-
-  saveCart();
+  saveStorage(STORE.storageCart, cart);
   renderCart();
-  openCart();
-}
-
-function removeFromCart(cartId) {
-  state.cart = state.cart.filter(
-    item => item.cartId !== cartId
-  );
-
-  saveCart();
-  renderCart();
-}
-
-function changeQuantity(cartId, change) {
-  const item = state.cart.find(
-    product => product.cartId === cartId
-  );
-
-  if (!item) return;
-
-  item.quantity += change;
-
-  if (item.quantity <= 0) {
-    removeFromCart(cartId);
-    return;
-  }
-
-  saveCart();
-  renderCart();
-}
-
-function getCartTotal() {
-  return state.cart.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
-  );
-}
-
-function renderCart() {
-  const cartItems = $("#cartItems");
-  const cartCount = $("#cartCount");
-  const cartTotal = $("#cartTotal");
-  const checkoutTotal = $("#checkoutTotal");
-
-  const count = state.cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
-
-  if (cartCount) cartCount.textContent = count;
-
-  if (cartTotal) {
-    cartTotal.textContent = formatPrice(getCartTotal());
-  }
-
-  if (checkoutTotal) {
-    checkoutTotal.textContent = formatPrice(getCartTotal());
-  }
-
-  if (!cartItems) return;
-
-  if (!state.cart.length) {
-    cartItems.innerHTML = `
-      <p>${escapeHTML(translate("emptyCart"))}</p>
-    `;
-    return;
-  }
-
-  cartItems.innerHTML = state.cart.map(item => `
-    <div class="cart-item">
-      ${
-        item.image
-          ? `<img class="cart-item-image"
-                  src="${escapeHTML(item.image)}"
-                  alt="${escapeHTML(item.name)}">`
-          : `<div class="cart-item-image"></div>`
-      }
-
-      <div>
-        <h4>${escapeHTML(item.name)}</h4>
-
-        <p>${formatPrice(item.price)}</p>
-
-        ${
-          item.custom
-            ? `<p>${escapeHTML(item.custom.color)} / ${escapeHTML(item.custom.size)}</p>`
-            : ""
-        }
-
-        <div class="cart-quantity">
-          <button type="button"
-            data-quantity="${escapeHTML(item.cartId)}"
-            data-change="-1">−</button>
-
-          <span>${item.quantity}</span>
-
-          <button type="button"
-            data-quantity="${escapeHTML(item.cartId)}"
-            data-change="1">+</button>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        data-remove="${escapeHTML(item.cartId)}"
-        aria-label="${escapeHTML(translate("remove"))}">
-        ✕
-      </button>
-    </div>
-  `).join("");
-}
+});
 
 function openCart() {
-  const drawer = $("#cartDrawer");
-  const overlay = $("#cartOverlay");
-
-  if (!drawer || !overlay) return;
-
-  overlay.hidden = false;
-
-  requestAnimationFrame(() => {
-    drawer.classList.add("open");
-    overlay.classList.add("open");
-  });
+  $("#cartDrawer")?.classList.add("active");
+  $("#cartOverlay")?.classList.add("active");
 
   document.body.style.overflow = "hidden";
 }
 
 function closeCart() {
-  const drawer = $("#cartDrawer");
-  const overlay = $("#cartOverlay");
-
-  drawer?.classList.remove("open");
-  overlay?.classList.remove("open");
+  $("#cartDrawer")?.classList.remove("active");
+  $("#cartOverlay")?.classList.remove("active");
 
   document.body.style.overflow = "";
-
-  setTimeout(() => {
-    if (overlay && !overlay.classList.contains("open")) {
-      overlay.hidden = true;
-    }
-  }, 350);
 }
 
-function setupCart() {
-  $("#cartToggle")?.addEventListener("click", openCart);
-  $("#cartClose")?.addEventListener("click", closeCart);
-  $("#cartOverlay")?.addEventListener("click", closeCart);
+$("#cartToggle")?.addEventListener("click", openCart);
 
-  $("#cartItems")?.addEventListener("click", event => {
-    const removeButton = event.target.closest("[data-remove]");
-    const quantityButton = event.target.closest("[data-quantity]");
+$("#cartOverlay")?.addEventListener("click", closeCart);
 
-    if (removeButton) {
-      removeFromCart(removeButton.dataset.remove);
-    }
+$("#closeCart")?.addEventListener("click", closeCart);
 
-    if (quantityButton) {
-      changeQuantity(
-        quantityButton.dataset.quantity,
-        Number(quantityButton.dataset.change)
-      );
-    }
-  });
-}
 
-/* ==========================================
-   CUSTOM DESIGN
-========================================== */
+/* =====================================================
+   12. CHECKOUT
+===================================================== */
 
-function setupCustomizer() {
-  const form = $("#customizerForm");
-  const color = $("#shirtColor");
-  const text = $("#customText");
-  const textPreview = $("#customTextPreview");
-  const shirt = $("#shirtBaseImage");
-  const upload = $("#designUpload");
-  const position = $("#designPosition");
-  const preview = $("#designPreview");
+function updateCheckoutSummary() {
+  const itemsContainer = $("#checkoutItems");
 
-  if (!form || !shirt) return;
+  if (itemsContainer) {
+    itemsContainer.innerHTML = cart.map(item => {
+      const product = getProduct(item.id);
+      if (!product) return "";
 
-  const colors = {
-    black: "#222222",
-    white: "#ffffff",
-    grey: "#999999",
-    beige: "#d9c8ad"
-  };
+      return `
+        <div class="checkout-item">
+          <span>
+            ${escapeHTML(getProductName(product))}
+            × ${item.quantity}
+          </span>
 
-  function updatePreview() {
-    shirt.style.background = colors[color?.value] || colors.black;
-
-    if (textPreview) {
-      textPreview.textContent = text?.value || "";
-
-      textPreview.style.color =
-        color?.value === "white" || color?.value === "beige"
-          ? "#111111"
-          : "#ffffff";
-    }
-
-    if (preview) {
-      preview.classList.remove("position-left", "position-back");
-      preview.classList.add(`position-${position?.value || "center"}`);
-    }
+          <strong>${money(item.price * item.quantity)}</strong>
+        </div>
+      `;
+    }).join("");
   }
 
-  color?.addEventListener("change", updatePreview);
-  text?.addEventListener("input", updatePreview);
-  position?.addEventListener("change", updatePreview);
+  const total = $("#checkoutTotal");
 
-  upload?.addEventListener("change", event => {
-    const file = event.target.files?.[0];
-
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-      notify("Please select an image file.");
-      upload.value = "";
-      return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      notify("Maximum image size is 5 MB.");
-      upload.value = "";
-      return;
-    }
-
-    if (state.designImage) {
-      URL.revokeObjectURL(state.designImage);
-    }
-
-    state.designImage = URL.createObjectURL(file);
-
-    let image = $("#uploadedDesignPreview");
-
-    if (!image) {
-      image = document.createElement("img");
-      image.id = "uploadedDesignPreview";
-      image.alt = "Your uploaded design";
-      image.style.cssText = `
-        position:absolute;
-        width:100px;
-        height:100px;
-        object-fit:contain;
-        z-index:3;
-        pointer-events:none;
-      `;
-
-      preview?.appendChild(image);
-    }
-
-    image.src = state.designImage;
-  });
-
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-
-    const customText = text?.value.trim() || "";
-    const hasImage = Boolean(state.designImage);
-
-    if (!customText && !hasImage) {
-      notify(translate("designRequired"));
-      return;
-    }
-
-    const customData = {
-      color: color?.value || "black",
-      size: $("#shirtSize")?.value || "M",
-      text: customText,
-      image: null,
-      position: position?.value || "center",
-      price: 65
-    };
-
-    /*
-      Note:
-      Object URLs cannot be reused after page reload.
-      Uploads must be transferred to storage before
-      connecting custom designs to real orders.
-    */
-
-    const customId = "CUSTOM-" + Date.now();
-
-    addToCart(customId, customData);
-
-    form.reset();
-
-    if (textPreview) textPreview.textContent = "";
-
-    const uploaded = $("#uploadedDesignPreview");
-    uploaded?.remove();
-
-    if (state.designImage) {
-      URL.revokeObjectURL(state.designImage);
-      state.designImage = null;
-    }
-
-    updatePreview();
-  });
-
-  updatePreview();
+  if (total) {
+    total.textContent = money(cartSubtotal());
+  }
 }
 
-/* ==========================================
-   CHECKOUT
-========================================== */
-
 function openCheckout() {
-  if (!state.cart.length) {
-    notify(translate("cartEmptyAlert"));
+  if (!cart.length) {
+    alert(t("orderEmpty"));
+    return;
+  }
+
+  const hasMissingPrice = cart.some(item =>
+    !Number.isFinite(item.price) || item.price <= 0
+  );
+
+  if (hasMissingPrice) {
+    alert(t("priceMissing"));
     return;
   }
 
   closeCart();
 
-  const section = $("#checkoutSection");
+  const checkout = $("#checkoutSection");
 
-  if (section) {
-    section.hidden = false;
-    document.body.style.overflow = "hidden";
+  if (checkout) {
+    checkout.hidden = false;
+    checkout.scrollIntoView({ behavior: "smooth" });
   }
 
-  renderCart();
+  updateCheckoutSummary();
 }
 
-function closeCheckout() {
-  const section = $("#checkoutSection");
+$("#checkoutButton")?.addEventListener("click", openCheckout);
 
-  if (section) section.hidden = true;
+$("#backToShop")?.addEventListener("click", () => {
+  const checkout = $("#checkoutSection");
 
-  document.body.style.overflow = "";
-}
+  if (checkout) checkout.hidden = true;
 
-function getCustomerData() {
-  return {
-    name: $("#customerName")?.value.trim() || "",
-    phone: $("#customerPhone")?.value.trim() || "",
-    email: $("#customerEmail")?.value.trim() || "",
-    address: $("#customerAddress")?.value.trim() || "",
-    city: $("#customerCity")?.value.trim() || "",
-    notes: $("#orderNotes")?.value.trim() || "",
-    payment: $('input[name="payment"]:checked')?.value || ""
-  };
-}
+  scrollToShop();
+});
 
-function validateCustomer(data) {
-  if (
-    !data.name ||
-    !data.phone ||
-    !data.address ||
-    !data.city ||
-    !data.payment
-  ) {
-    notify(translate("requiredFields"));
-    return false;
+
+/* =====================================================
+   13. ORDER CONFIRMATION
+===================================================== */
+
+function getFieldValue(form, names) {
+  for (const name of names) {
+    const field = form.querySelector(
+      `[name="${name}"], #${name}`
+    );
+
+    if (field && field.value.trim()) {
+      return field.value.trim();
+    }
   }
 
-  const digits = data.phone.replace(/\D/g, "");
-
-  if (digits.length < 8 || digits.length > 15) {
-    notify(translate("invalidPhone"));
-    return false;
-  }
-
-  return true;
+  return "";
 }
 
-function buildOrder(data) {
-  return {
-    order_number: createOrderNumber(),
-    customer_name: data.name,
-    phone: data.phone,
-    email: data.email,
-    address: data.address,
-    city: data.city,
-    notes: data.notes,
-    payment_method: data.payment,
-    items: state.cart.map(item => ({
-      id: item.id,
-      name: item.name,
-      price: item.price,
-      quantity: item.quantity,
-      custom: item.custom || null
-    })),
-    total: getCartTotal(),
-    status: "pending",
-    created_at: new Date().toISOString()
-  };
+function createOrderNumber() {
+  return "EC-" + Date.now().toString().slice(-8);
 }
 
-/* ==========================================
-   OPTIONAL SUPABASE CONNECTION
-========================================== */
+function showOrderSuccess(order) {
+  const success = $("#orderSuccess");
 
-async function sendOrderToSupabase(order) {
-  const url = CONFIG.SUPABASE_URL;
-  const key = CONFIG.SUPABASE_ANON_KEY;
-
-  if (!url || !key) {
-    return {
-      success: false,
-      localOnly: true
-    };
-  }
-
-  const endpoint = `${url.replace(/\/$/, "")}/rest/v1/orders`;
-
-  const response = await fetch(endpoint, {
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/json",
-      "apikey": key,
-      "Authorization": `Bearer ${key}`,
-      "Prefer": "return=representation"
-    },
-
-    body: JSON.stringify(order)
-  });
-
-  if (!response.ok) {
-    const error = await response.text();
-    console.error("Supabase order error:", error);
-
-    throw new Error("Supabase request failed");
-  }
-
-  return {
-    success: true,
-    data: await response.json()
-  };
-}
-
-async function submitOrder(event) {
-  event.preventDefault();
-
-  if (!state.cart.length) {
-    notify(translate("cartEmptyAlert"));
+  if (!success) {
+    alert(
+      `${t("success")}\n${t("reference")}: ${order.number}`
+    );
     return;
   }
 
-  const data = getCustomerData();
+  success.hidden = false;
 
-  if (!validateCustomer(data)) return;
+  const reference = $("#orderReference");
 
-  const order = buildOrder(data);
-  const button = $("#placeOrderBtn");
-
-  if (button) {
-    button.disabled = true;
-    button.textContent = state.language === "ar"
-      ? "جارٍ إرسال الطلب..."
-      : "SENDING ORDER...";
+  if (reference) {
+    reference.textContent = `${t("reference")}: ${order.number}`;
   }
 
-  try {
-    const result = await sendOrderToSupabase(order);
+  const successText = $("#orderSuccess p");
 
-    if (result.localOnly) {
-      const previousOrders = getStorage(STORAGE.orders, []);
-
-      previousOrders.push(order);
-      setStorage(STORAGE.orders, previousOrders);
-
-      showOrderSuccess(
-        order.order_number,
-        translate("orderSavedLocal")
-      );
-
-    } else {
-      showOrderSuccess(
-        order.order_number,
-        translate("orderSent")
-      );
-    }
-
-    state.cart = [];
-    saveCart();
-    renderCart();
-
-    $("#checkoutForm")?.reset();
-
-  } catch (error) {
-    console.error(error);
-    notify(translate("supabaseError"));
-
-  } finally {
-    if (button) {
-      button.disabled = false;
-      button.textContent = translate("placeOrder");
-    }
+  if (successText) {
+    successText.textContent = t("successText");
   }
 }
 
-function showOrderSuccess(orderNumber, message) {
-  closeCheckout();
+$("#checkoutForm")?.addEventListener("submit", event => {
+  event.preventDefault();
 
+  const form = event.currentTarget;
+
+  if (!cart.length) {
+    alert(t("orderEmpty"));
+    return;
+  }
+
+  if (cart.some(item => !item.price || item.price <= 0)) {
+    alert(t("priceMissing"));
+    return;
+  }
+
+  if (!form.reportValidity()) return;
+
+  const payment = form.querySelector(
+    'input[name="payment"]:checked, input[name="paymentMethod"]:checked'
+  );
+
+  if (!payment) {
+    alert(t("payment"));
+    return;
+  }
+
+  const customer = {
+    name: getFieldValue(form, ["customerName", "fullName", "name"]),
+    phone: getFieldValue(form, ["phone", "customerPhone"]),
+    email: getFieldValue(form, ["email", "customerEmail"]),
+    address: getFieldValue(form, ["address", "customerAddress"]),
+    city: getFieldValue(form, ["city", "customerCity"]),
+    notes: getFieldValue(form, ["notes", "orderNotes"])
+  };
+
+  const order = {
+    number: createOrderNumber(),
+    customer,
+    payment: payment.value,
+    items: [...cart],
+    total: cartSubtotal(),
+    date: new Date().toISOString(),
+    status: "pending"
+  };
+
+  const orders = loadStorage(STORE.storageOrders, []);
+
+  orders.push(order);
+
+  saveStorage(STORE.storageOrders, orders);
+
+  cart = [];
+  saveStorage(STORE.storageCart, cart);
+
+  renderCart();
+
+  form.reset();
+
+  const checkout = $("#checkoutSection");
+  if (checkout) checkout.hidden = true;
+
+  showOrderSuccess(order);
+
+  /*
+    الطلب محفوظ على جهاز الحريف فقط.
+    لن يصلك الطلب إلى هاتفك أو قاعدة بياناتك
+    إلا بعد ربط الموقع بخادم أو خدمة Backend.
+  */
+});
+
+
+/* =====================================================
+   14. CLOSE SUCCESS MESSAGE
+===================================================== */
+
+$("#closeSuccess")?.addEventListener("click", () => {
   const success = $("#orderSuccess");
 
-  if (success) {
-    success.hidden = false;
-    success.dataset.message = message;
-  }
+  if (success) success.hidden = true;
 
-  const number = $("#orderNumber");
+  scrollToShop();
+});
 
-  if (number) {
-    number.textContent = orderNumber;
-  }
 
-  const description = $("#orderSuccess p");
+/* =====================================================
+   15. MOBILE NAVIGATION
+===================================================== */
 
-  if (description) {
-    description.textContent = message;
-  }
+$("#menuToggle")?.addEventListener("click", () => {
+  $("#mainNavigation")?.classList.toggle("active");
+});
 
-  document.body.style.overflow = "hidden";
-}
-
-function setupCheckout() {
-  $("#checkoutToggle")?.addEventListener("click", openCheckout);
-  $("#checkoutClose")?.addEventListener("click", closeCheckout);
-  $("#checkoutForm")?.addEventListener("submit", submitOrder);
-
-  $("#continueShopping")?.addEventListener("click", () => {
-    $("#orderSuccess").hidden = true;
-    document.body.style.overflow = "";
-    $("#shop")?.scrollIntoView({ behavior: "smooth" });
+$$(".main-navigation a").forEach(link => {
+  link.addEventListener("click", () => {
+    $("#mainNavigation")?.classList.remove("active");
   });
-}
+});
 
-/* ==========================================
-   NEWSLETTER
-========================================== */
 
-function setupNewsletter() {
-  $("#newsletterForm")?.addEventListener("submit", event => {
-    event.preventDefault();
+/* =====================================================
+   16. CATEGORY LINKS
+===================================================== */
 
-    const email = $("#newsletterEmail")?.value.trim();
-
-    if (!email) return;
-
-    /*
-      Connect a newsletter provider or backend here.
-      This demo does not subscribe users remotely.
-    */
-
-    notify(translate("newsletterNotConnected"));
-
-    event.target.reset();
+$$("[data-category-link]").forEach(link => {
+  link.addEventListener("click", () => {
+    activeCategory = link.dataset.categoryLink || "all";
+    renderProducts();
+    scrollToShop();
   });
-}
+});
 
-/* ==========================================
-   FOOTER
-========================================== */
 
-function setupFooter() {
-  const year = $("#currentYear");
+/* =====================================================
+   17. KEYBOARD SUPPORT
+===================================================== */
 
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
-
-  $("#backToTop")?.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  });
-}
-
-/* ==========================================
-   KEYBOARD / ESCAPE
-========================================== */
-
-function setupKeyboard() {
-  document.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return;
-
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
     closeCart();
-    closeCheckout();
+    closeProductModal();
 
-    const searchSection = $("#searchSection");
+    $("#searchPanel")?.setAttribute("hidden", "");
 
-    if (searchSection) {
-      searchSection.hidden = true;
-    }
+    $("#mainNavigation")?.classList.remove("active");
+  }
+});
 
-    $("#mainNav")?.classList.remove("active");
-  });
-}
 
-/* ==========================================
-   INITIALIZATION
-========================================== */
+/* =====================================================
+   18. INITIALIZE STORE
+===================================================== */
 
-function initializeApp() {
-  /*
-    Initialize visibility.
-  */
-
-  $("#checkoutSection") && ($("#checkoutSection").hidden = true);
-  $("#orderSuccess") && ($("#orderSuccess").hidden = true);
-  $("#searchSection") && ($("#searchSection").hidden = true);
-  $("#cartOverlay") && ($("#cartOverlay").hidden = true);
-
-  /*
-    Initialize all features.
-  */
-
+function initializeStore() {
+  setupGallery();
   applyLanguage();
-
-  setupNavigation();
-  setupSearch();
-  setupProductFilters();
-  setupCart();
-  setupCustomizer();
-  setupCheckout();
-  setupNewsletter();
-  setupFooter();
-  setupKeyboard();
-
   renderProducts();
   renderCart();
 
-  console.log("ELCARTHAGI application initialized.");
+  const checkout = $("#checkoutSection");
+  if (checkout) checkout.hidden = true;
+
+  const success = $("#orderSuccess");
+  if (success) success.hidden = true;
+
+  const modal = $("#productModal");
+  if (modal) modal.hidden = true;
+
+  const search = $("#searchPanel");
+  if (search) search.hidden = true;
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeApp);
-} else {
-  initializeApp();
-}
+document.addEventListener("DOMContentLoaded", initializeStore);
