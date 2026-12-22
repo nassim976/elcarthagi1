@@ -1,17 +1,18 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#101010">
 
-  <title>ELCARTHAGI — Wear Your Identity</title>
-  <meta name="description" content="ELCARTHAGI — A modern expression of Carthaginian identity, culture and style.">
+  <title>ELCARTHAGI — Official Store</title>
+  <meta name="description" content="Discover ELCARTHAGI premium streetwear. Shop our latest collection in Tunisia.">
 
+  <link rel="icon" href="images/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
@@ -21,447 +22,681 @@
 
 <body>
 
-  <!-- Announcement -->
-  <div class="announcement">
+  <!-- ANNOUNCEMENT -->
+  <div class="announcement-bar">
     <p data-i18n="announcement">
-      DISCOVER THE NEW ELCARTHAGI COLLECTION
+      WELCOME TO ELCARTHAGI — PREMIUM STREETWEAR
     </p>
   </div>
 
-  <!-- Header -->
-  <header class="site-header">
-    <a href="#home" class="brand" aria-label="ELCARTHAGI home">
-      ELCARTHAGI<span class="brand-dot">.</span>
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+
+    <button class="mobile-menu-button" id="menuToggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="ELCARTHAGI">
     </a>
 
-    <nav class="main-nav" id="mainNav">
-      <a href="#home" data-i18n="home">Home</a>
+    <nav class="main-navigation" id="mainNavigation">
+      <a href="index.html" data-i18n="home">Home</a>
       <a href="#shop" data-i18n="shop">Shop</a>
-      <a href="#collections" data-i18n="collections">Collections</a>
-      <a href="#customize" data-i18n="customize">Customize</a>
-      <a href="#collaborations" data-i18n="collaborations">Collaborations</a>
-      <a href="#about" data-i18n="about">Our Story</a>
+      <a href="#categories" data-i18n="categories">Categories</a>
+      <a href="#about" data-i18n="about">About Us</a>
+      <a href="#contact" data-i18n="contact">Contact</a>
     </nav>
 
-    <div class="header-actions">
-      <button id="languageToggle" class="header-icon" aria-label="Change language">
+    <div class="header-tools">
+
+      <button id="languageToggle" class="language-toggle" aria-label="Change language">
         AR
       </button>
 
       <button id="searchToggle" class="header-icon" aria-label="Search">
-        SEARCH
+        <svg viewBox="0 0 24 24">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 5 5"></path>
+        </svg>
       </button>
 
-      <button id="cartToggle" class="header-icon cart-button" aria-label="Shopping cart">
-        BAG <span id="cartCount">0</span>
+      <button id="cartToggle" class="header-icon cart-button" aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"></path>
+          <circle cx="10" cy="21" r="1"></circle>
+          <circle cx="18" cy="21" r="1"></circle>
+        </svg>
+        <span id="cartCount">0</span>
       </button>
 
-      <button id="menuToggle" class="menu-toggle" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <!-- Search -->
-  <section class="search-section" id="searchSection" hidden>
-    <div class="search-inner">
+  <!-- SEARCH PANEL -->
+  <section class="search-panel" id="searchPanel" hidden>
+    <form id="searchForm">
       <input
         type="search"
         id="searchInput"
         placeholder="Search products..."
         data-i18n-placeholder="searchPlaceholder"
       >
-      <button id="searchClose" aria-label="Close search">✕</button>
-    </div>
+      <button type="submit" data-i18n="search">Search</button>
+      <button type="button" id="closeSearch" aria-label="Close">✕</button>
+    </form>
   </section>
 
   <main>
 
-    <!-- Hero -->
-    <section class="hero" id="home">
+    <!-- HOME HERO / 9 IMAGES -->
+    <section class="hero-section" id="home">
+
+      <div class="hero-gallery" id="heroGallery">
+
+        <div class="hero-slide active">
+          <img src="images/img1.jpg" alt="ELCARTHAGI collection">
+        </div>
+
+        <div class="hero-slide">
+          <img src="images/img2.jpg" alt="ELCARTHAGI streetwear">
+        </div>
+
+        <div class="hero-slide">
+          <img src="images/img3.jpg" alt="ELCARTHAGI fashion">
+        </div>
+
+        <div class="hero-slide">
+          <img src="images/img4.jpg" alt="ELCARTHAGI collection">
+        </div>
+
+        <div class="hero-slide">
+          <img src="images/img5.jpg" alt="ELCARTHAGI clothing">
+        </div>
+
+        <div class="hero-slide">
+          <img src="images/img6.jpg" alt="ELCARTHAGI style">
+        </div>
+
+        <div class="hero-slide">
+          <img src="images/img7.jpg" alt="ELCARTHAGI design">
+        </div>
+
+        <div class="hero-slide">
+          <img src="images/img8.jpg" alt="ELCARTHAGI fashion collection">
+        </div>
+
+        <div class="hero-slide">
+          <img src="images/img9.jpg" alt="ELCARTHAGI official">
+        </div>
+
+      </div>
+
+      <div class="hero-overlay"></div>
+
       <div class="hero-content">
-        <p class="eyebrow" data-i18n="heroLabel">
-          ROOTED IN HISTORY. MADE FOR TODAY.
-        </p>
+        <span class="hero-label" data-i18n="heroLabel">
+          OFFICIAL ELCARTHAGI STORE
+        </span>
 
         <h1 data-i18n="heroTitle">
-          WEAR YOUR<br>
-          <span>IDENTITY.</span>
+          WEAR YOUR IDENTITY.
         </h1>
 
-        <p class="hero-description" data-i18n="heroDescription">
-          More than clothing. A statement of culture, individuality and modern expression.
+        <p data-i18n="heroDescription">
+          Discover our collection. Express your style.
         </p>
 
-        <div class="hero-actions">
-          <a href="#shop" class="button button-light" data-i18n="shopNow">
-            EXPLORE COLLECTION
-          </a>
-
-          <a href="#customize" class="button button-outline" data-i18n="designNow">
-            CREATE YOUR DESIGN
-          </a>
-        </div>
+        <a href="#shop" class="primary-button" data-i18n="shopNow">
+          SHOP NOW →
+        </a>
       </div>
 
-      <div class="hero-index">
-        <span>ELC — 001</span>
-        <span>CARTHAGE / TUNISIA</span>
+      <div class="hero-controls">
+        <button id="heroPrevious" aria-label="Previous image">←</button>
+        <span id="heroSlideNumber">01 / 09</span>
+        <button id="heroNext" aria-label="Next image">→</button>
       </div>
+
     </section>
 
-    <!-- Categories -->
-    <section class="section categories-section" id="collections">
+    <!-- BRAND INTRODUCTION -->
+    <section class="brand-intro" id="about">
+
+      <span class="section-kicker" data-i18n="aboutKicker">
+        ABOUT ELCARTHAGI
+      </span>
+
+      <h2 data-i18n="aboutTitle">
+        MORE THAN CLOTHING. A STATEMENT OF IDENTITY.
+      </h2>
+
+      <p data-i18n="aboutText">
+        ELCARTHAGI is an independent streetwear brand inspired by
+        identity, creativity and individuality. We bring cultural
+        inspiration into contemporary fashion, creating pieces
+        that let you express who you are.
+      </p>
+
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories-section section-container" id="categories">
+
       <div class="section-heading">
         <div>
-          <p class="eyebrow">EXPLORE ELCARTHAGI</p>
-          <h2 data-i18n="categoriesTitle">Find Your Style</h2>
+          <span class="section-kicker" data-i18n="categoriesKicker">
+            EXPLORE OUR COLLECTION
+          </span>
+          <h2 data-i18n="categoriesTitle">SHOP BY CATEGORY</h2>
         </div>
-        <p data-i18n="categoriesDescription">
-          Discover pieces made to express who you are.
-        </p>
       </div>
 
       <div class="category-grid">
-        <button class="category-card" data-category-filter="tshirts">
-          <span class="category-number">01</span>
-          <span class="category-name" data-i18n="tshirts">T-Shirts</span>
-          <span class="category-arrow">↗</span>
+
+        <button class="category-card" data-category="tshirts">
+          <img src="images/img1.jpg" alt="T-Shirts">
+          <span data-i18n="tshirts">T-SHIRTS</span>
+          <b>↗</b>
         </button>
 
-        <button class="category-card" data-category-filter="sportswear">
-          <span class="category-number">02</span>
-          <span class="category-name" data-i18n="sportswear">Sportswear</span>
-          <span class="category-arrow">↗</span>
+        <button class="category-card" data-category="hoodies">
+          <img src="images/img2.jpg" alt="Hoodies">
+          <span data-i18n="hoodies">HOODIES</span>
+          <b>↗</b>
         </button>
 
-        <button class="category-card" data-category-filter="custom">
-          <span class="category-number">03</span>
-          <span class="category-name" data-i18n="customTshirts">Custom Designs</span>
-          <span class="category-arrow">↗</span>
+        <button class="category-card" data-category="sportswear">
+          <img src="images/img3.jpg" alt="Sportswear">
+          <span data-i18n="sportswear">SPORTSWEAR</span>
+          <b>↗</b>
         </button>
 
-        <button class="category-card" data-category-filter="hoodies">
-          <span class="category-number">04</span>
-          <span class="category-name" data-i18n="hoodies">Hoodies</span>
-          <span class="category-arrow">↗</span>
-        </button>
-
-        <button class="category-card" data-category-filter="accessories">
-          <span class="category-number">05</span>
-          <span class="category-name" data-i18n="accessories">Accessories</span>
-          <span class="category-arrow">↗</span>
-        </button>
       </div>
+
     </section>
 
-    <!-- Shop -->
-    <section class="section shop-section" id="shop">
-      <div class="section-heading">
+    <!-- SHOP / PRODUCT LISTING -->
+    <section class="shop-section section-container" id="shop">
+
+      <div class="shop-heading">
         <div>
-          <p class="eyebrow">THE ELCARTHAGI EDIT</p>
-          <h2 data-i18n="shopTitle">Latest Collection</h2>
-          <p data-i18n="shopDescription">
-            Explore our latest pieces.
-          </p>
+          <span class="section-kicker" data-i18n="shopKicker">
+            ELCARTHAGI COLLECTION
+          </span>
+          <h2 data-i18n="allProducts">ALL PRODUCTS</h2>
+          <p id="productsCount">0 Products</p>
         </div>
 
-        <select id="sortProducts" aria-label="Sort products">
-          <option value="default" data-i18n="sortDefault">Featured</option>
-          <option value="price-low" data-i18n="priceLow">Price: Low to High</option>
-          <option value="price-high" data-i18n="priceHigh">Price: High to Low</option>
-          <option value="newest" data-i18n="newest">Newest</option>
-        </select>
+        <button class="mobile-filter-button" id="openFilters">
+          FILTERS ☰
+        </button>
       </div>
 
-      <div class="filter-list">
-        <button class="filter-btn active" data-filter="all" data-i18n="all">All</button>
-        <button class="filter-btn" data-filter="tshirts">T-Shirts</button>
-        <button class="filter-btn" data-filter="sportswear">Sportswear</button>
-        <button class="filter-btn" data-filter="hoodies">Hoodies</button>
-        <button class="filter-btn" data-filter="accessories">Accessories</button>
-      </div>
+      <div class="shop-layout">
 
-      <p id="productsLoading" class="loading-message" hidden>
-        Loading collection...
-      </p>
+        <!-- FILTER SIDEBAR -->
+        <aside class="filter-sidebar" id="filterSidebar">
 
-      <div class="products-grid" id="productsGrid">
-        <!-- Products are rendered by app.js -->
-      </div>
-
-      <button id="loadMoreProducts" class="button button-dark">
-        LOAD MORE
-      </button>
-    </section>
-
-    <!-- Brand statement -->
-    <section class="brand-statement">
-      <p class="eyebrow">OUR PHILOSOPHY</p>
-      <h2>
-        NOT JUST WHAT<br>
-        YOU WEAR.<br>
-        <span>WHO YOU ARE.</span>
-      </h2>
-      <p>
-        Inspired by a timeless heritage. Designed for a new generation.
-      </p>
-    </section>
-
-    <!-- Customizer -->
-    <section class="section customizer-section" id="customize">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">MAKE IT YOURS</p>
-          <h2 data-i18n="customTitle">Create Your Own</h2>
-        </div>
-        <p data-i18n="customDescription">
-          Turn your idea into a personal design.
-        </p>
-      </div>
-
-      <div class="customizer-layout">
-        <div class="customizer-preview">
-          <div class="preview-stage" id="designPreview">
-            <div class="shirt-placeholder" id="shirtBaseImage">
-              <span>YOUR DESIGN</span>
-            </div>
-            <div class="custom-text-preview" id="customTextPreview"></div>
+          <div class="filter-header">
+            <h3 data-i18n="filters">FILTERS</h3>
+            <button id="closeFilters" aria-label="Close filters">✕</button>
           </div>
+
+          <!-- CATEGORY FILTER -->
+          <div class="filter-group">
+            <h4 data-i18n="category">CATEGORY</h4>
+
+            <label>
+              <input type="radio" name="categoryFilter" value="all" checked>
+              <span data-i18n="all">All Products</span>
+            </label>
+
+            <label>
+              <input type="radio" name="categoryFilter" value="tshirts">
+              <span data-i18n="tshirts">T-Shirts</span>
+            </label>
+
+            <label>
+              <input type="radio" name="categoryFilter" value="hoodies">
+              <span data-i18n="hoodies">Hoodies</span>
+            </label>
+
+            <label>
+              <input type="radio" name="categoryFilter" value="sportswear">
+              <span data-i18n="sportswear">Sportswear</span>
+            </label>
+
+            <label>
+              <input type="radio" name="categoryFilter" value="accessories">
+              <span data-i18n="accessories">Accessories</span>
+            </label>
+          </div>
+
+          <!-- SIZE FILTER -->
+          <div class="filter-group">
+            <h4 data-i18n="size">SIZE</h4>
+
+            <div class="size-filters">
+              <label><input type="checkbox" name="sizeFilter" value="S"><span>S</span></label>
+              <label><input type="checkbox" name="sizeFilter" value="M"><span>M</span></label>
+              <label><input type="checkbox" name="sizeFilter" value="L"><span>L</span></label>
+              <label><input type="checkbox" name="sizeFilter" value="XL"><span>XL</span></label>
+              <label><input type="checkbox" name="sizeFilter" value="XXL"><span>XXL</span></label>
+            </div>
+          </div>
+
+          <!-- PRICE FILTER -->
+          <div class="filter-group">
+            <h4 data-i18n="price">PRICE RANGE</h4>
+
+            <div class="price-inputs">
+              <input type="number" id="minPrice" placeholder="Min" min="0">
+              <span>—</span>
+              <input type="number" id="maxPrice" placeholder="Max" min="0">
+            </div>
+
+            <button id="applyPriceFilter" class="filter-apply" data-i18n="apply">
+              APPLY
+            </button>
+          </div>
+
+          <button id="resetFilters" class="reset-filters" data-i18n="resetFilters">
+            CLEAR ALL FILTERS
+          </button>
+
+        </aside>
+
+        <!-- PRODUCTS AREA -->
+        <div class="products-area">
+
+          <div class="products-toolbar">
+
+            <span id="resultsLabel" data-i18n="showingProducts">
+              Showing products
+            </span>
+
+            <div class="sort-control">
+              <label for="sortProducts" data-i18n="sortBy">Sort by:</label>
+
+              <select id="sortProducts">
+                <option value="featured" data-i18n="featured">Featured</option>
+                <option value="newest" data-i18n="newest">Newest</option>
+                <option value="price-low" data-i18n="priceLow">Price: Low to High</option>
+                <option value="price-high" data-i18n="priceHigh">Price: High to Low</option>
+                <option value="name" data-i18n="nameAZ">Name: A to Z</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="product-grid" id="productGrid">
+            <!-- Product cards generated by app.js -->
+          </div>
+
+          <div class="no-products" id="noProducts" hidden>
+            <h3 data-i18n="noProducts">No products found.</h3>
+            <button id="resetEmptyFilters" data-i18n="resetFilters">
+              CLEAR FILTERS
+            </button>
+          </div>
+
         </div>
 
-        <form id="customizerForm" class="customizer-controls">
-          <label for="shirtColor" data-i18n="chooseColor">Choose Color</label>
-          <select id="shirtColor">
-            <option value="black">Black</option>
-            <option value="white">White</option>
-            <option value="grey">Grey</option>
-            <option value="beige">Beige</option>
-          </select>
-
-          <label for="shirtSize" data-i18n="chooseSize">Choose Size</label>
-          <select id="shirtSize">
-            <option value="S">S</option>
-            <option value="M">M</option>
-            <option value="L">L</option>
-            <option value="XL">XL</option>
-            <option value="XXL">XXL</option>
-          </select>
-
-          <label for="designUpload" data-i18n="uploadDesign">Upload Your Design</label>
-          <input type="file" id="designUpload" accept="image/*">
-
-          <label for="customText" data-i18n="addText">Add Text</label>
-          <input
-            type="text"
-            id="customText"
-            maxlength="30"
-            placeholder="Write something..."
-          >
-
-          <label for="designPosition" data-i18n="designPosition">
-            Design Position
-          </label>
-          <select id="designPosition">
-            <option value="center">Center</option>
-            <option value="left">Left Chest</option>
-            <option value="back">Back</option>
-          </select>
-
-          <button type="submit" class="button button-dark" data-i18n="addCustomCart">
-            ADD CUSTOM DESIGN TO BAG
-          </button>
-        </form>
       </div>
+
     </section>
 
-    <!-- Collaborations -->
-    <section class="section collaboration-section" id="collaborations">
-      <div class="collaboration-content">
-        <p class="eyebrow">CREATE TOGETHER</p>
-        <h2 data-i18n="collabTitle">Ideas Have No Borders.</h2>
-        <p data-i18n="collabDescription">
-          We believe in creativity, community and meaningful collaborations.
+    <!-- CUSTOM DESIGN -->
+    <section class="custom-section" id="custom">
+
+      <div class="custom-content">
+        <span class="section-kicker" data-i18n="customKicker">
+          MAKE IT YOURS
+        </span>
+
+        <h2 data-i18n="customTitle">
+          CREATE YOUR OWN STYLE.
+        </h2>
+
+        <p data-i18n="customText">
+          Have an idea? Contact us to personalize your design.
         </p>
-        <p data-i18n="collabText">
-          Artists, designers and creators — let's build something together.
-        </p>
-        <a href="mailto:hello@elcarthagi.com" class="button button-dark" data-i18n="contactUs">
-          LET'S COLLABORATE
+
+        <a href="#contact" class="primary-button" data-i18n="customButton">
+          PERSONALIZE YOUR DESIGN →
         </a>
       </div>
+
     </section>
 
-    <!-- About -->
-    <section class="section about-section" id="about">
-      <div>
-        <p class="eyebrow">THE STORY BEHIND THE NAME</p>
-        <h2 data-i18n="aboutTitle">Inspired by Carthage.</h2>
+    <!-- SOCIAL MEDIA -->
+    <section class="social-section section-container" id="contact">
+
+      <span class="section-kicker" data-i18n="followUs">
+        FOLLOW ELCARTHAGI
+      </span>
+
+      <h2 data-i18n="socialTitle">
+        JOIN OUR WORLD.
+      </h2>
+
+      <div class="social-links">
+
+        <a href="https://www.instagram.com/elcarthagi/"
+           target="_blank" rel="noopener">
+          INSTAGRAM ↗
+        </a>
+
+        <a href="https://www.tiktok.com/@elcarthagi"
+           target="_blank" rel="noopener">
+          TIKTOK ↗
+        </a>
+
+        <a href="https://www.facebook.com/share/1EqF5WG96P/"
+           target="_blank" rel="noopener">
+          FACEBOOK ↗
+        </a>
+
       </div>
 
-      <div class="about-copy">
-        <p data-i18n="aboutDescription">
-          ELCARTHAGI brings heritage and contemporary streetwear together.
-          A brand built around identity, creativity and self-expression.
-        </p>
-        <span class="about-signature">ELCARTHAGI.</span>
-      </div>
-    </section>
-
-    <!-- Newsletter -->
-    <section class="newsletter-section">
-      <p class="eyebrow">STAY CONNECTED</p>
-      <h2 data-i18n="newsletterTitle">Be Part of the Story.</h2>
-      <p data-i18n="newsletterDescription">
-        Get updates about new collections and releases.
-      </p>
-
-      <form id="newsletterForm" class="newsletter-form">
-        <input
-          type="email"
-          id="newsletterEmail"
-          placeholder="Your email address"
-          required
-        >
-        <button type="submit" data-i18n="subscribe">SUBSCRIBE</button>
-      </form>
     </section>
 
   </main>
 
-  <!-- Cart overlay -->
-  <div class="cart-overlay" id="cartOverlay" hidden></div>
-
-  <!-- Cart drawer -->
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
-    <div class="cart-header">
-      <h2 data-i18n="cartTitle">Your Bag</h2>
-      <button id="cartClose" aria-label="Close cart">✕</button>
-    </div>
-
-    <div id="cartItems" class="cart-items">
-      <p data-i18n="emptyCart">Your bag is empty.</p>
-    </div>
-
-    <div class="cart-footer">
-      <div class="cart-total">
-        <span data-i18n="total">Total</span>
-        <strong id="cartTotal">0.000 TND</strong>
-      </div>
-
-      <p data-i18n="shippingNote">Shipping calculated separately.</p>
-
-      <button id="checkoutToggle" class="button button-dark">
-        PROCEED TO CHECKOUT
-      </button>
-    </div>
-  </aside>
-
-  <!-- Checkout -->
-  <section class="checkout-section" id="checkoutSection" hidden>
-    <div class="checkout-container">
-      <div class="checkout-header">
-        <h2 data-i18n="checkoutTitle">Complete Your Order</h2>
-        <button id="checkoutClose" aria-label="Close checkout">✕</button>
-      </div>
-
-      <form id="checkoutForm">
-        <label for="customerName" data-i18n="fullName">Full Name</label>
-        <input type="text" id="customerName" required>
-
-        <label for="customerPhone" data-i18n="phone">Phone Number</label>
-        <input type="tel" id="customerPhone" required>
-
-        <label for="customerEmail" data-i18n="email">Email</label>
-        <input type="email" id="customerEmail">
-
-        <label for="customerAddress" data-i18n="address">Address</label>
-        <input type="text" id="customerAddress" required>
-
-        <label for="customerCity" data-i18n="city">City</label>
-        <input type="text" id="customerCity" required>
-
-        <label for="orderNotes" data-i18n="notes">Order Notes</label>
-        <textarea id="orderNotes" rows="3"></textarea>
-
-        <h3 data-i18n="paymentTitle">Payment Method</h3>
-
-        <label class="payment-option">
-          <input type="radio" name="payment" value="flouci" required>
-          Flouci
-        </label>
-
-        <label class="payment-option">
-          <input type="radio" name="payment" value="d17">
-          D17
-        </label>
-
-        <div class="checkout-total">
-          <span data-i18n="orderTotal">Order Total</span>
-          <strong id="checkoutTotal">0.000 TND</strong>
-        </div>
-
-        <p class="secure-note" data-i18n="secureNote">
-          Payment will be processed through the official payment channel once connected.
-        </p>
-
-        <button type="submit" id="placeOrderBtn" class="button button-dark">
-          CONFIRM ORDER
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Order success -->
-  <section class="order-success" id="orderSuccess" hidden>
-    <div class="success-content">
-      <span class="success-mark">✓</span>
-      <h2 data-i18n="successTitle">Thank You!</h2>
-      <p data-i18n="successDescription">
-        Your order has been received.
-      </p>
-      <p>
-        <span data-i18n="orderNumber">Order Number:</span>
-        <strong id="orderNumber"></strong>
-      </p>
-      <button id="continueShopping" class="button button-dark">
-        CONTINUE SHOPPING
-      </button>
-    </div>
-  </section>
-
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer class="site-footer">
+
     <div class="footer-main">
+
       <div class="footer-brand">
-        <a href="#home" class="brand footer-logo">ELCARTHAGI.</a>
+        <img src="images/logo.png" alt="ELCARTHAGI">
         <p data-i18n="footerDescription">
-          Rooted in heritage. Designed for today.
+          PREMIUM STREETWEAR. EXPRESS YOUR IDENTITY.
         </p>
       </div>
 
       <div class="footer-column">
-        <h3 data-i18n="quickLinks">Explore</h3>
-        <a href="#shop">Shop</a>
-        <a href="#collections">Collections</a>
-        <a href="#customize">Customize</a>
-        <a href="#about">Our Story</a>
+        <h3 data-i18n="quickLinks">QUICK LINKS</h3>
+        <a href="#home" data-i18n="home">Home</a>
+        <a href="#shop" data-i18n="shop">Shop</a>
+        <a href="#categories" data-i18n="categories">Categories</a>
+        <a href="#about" data-i18n="about">About Us</a>
       </div>
 
       <div class="footer-column">
-        <h3 data-i18n="customerService">Connect</h3>
-        <a href="https://www.instagram.com/elcarthagi/" target="_blank" rel="noopener">Instagram ↗</a>
-        <a href="https://www.tiktok.com/@elcarthagi" target="_blank" rel="noopener">TikTok ↗</a>
-        <a href="mailto:hello@elcarthagi.com">Email ↗</a>
+        <h3 data-i18n="help">HELP</h3>
+        <a href="#contact" data-i18n="contact">Contact</a>
+        <a href="#contact" data-i18n="shipping">Shipping Information</a>
+        <a href="#contact" data-i18n="returns">Returns</a>
       </div>
+
+      <div class="footer-column">
+        <h3 data-i18n="followUs">FOLLOW US</h3>
+        <a href="https://www.instagram.com/elcarthagi/" target="_blank">Instagram</a>
+        <a href="https://www.tiktok.com/@elcarthagi" target="_blank">TikTok</a>
+        <a href="https://www.facebook.com/share/1EqF5WG96P/" target="_blank">Facebook</a>
+      </div>
+
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="currentYear"></span> ELCARTHAGI.</span>
-      <span data-i18n="rights">ALL RIGHTS RESERVED.</span>
-      <button id="backToTop">BACK TO TOP ↑</button>
+      <p>© 2026 ELCARTHAGI. ALL RIGHTS RESERVED.</p>
+      <span>MADE IN TUNISIA</span>
     </div>
+
   </footer>
+
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- SHOPPING CART -->
+  <aside class="cart-drawer" id="cartDrawer">
+
+    <div class="cart-header">
+      <div>
+        <span class="section-kicker" data-i18n="yourSelection">YOUR SELECTION</span>
+        <h2 data-i18n="shoppingBag">SHOPPING BAG</h2>
+        <span id="drawerCartCount">0 Items</span>
+      </div>
+
+      <button id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Cart products generated by app.js -->
+    </div>
+
+    <div class="cart-empty" id="cartEmpty" hidden>
+      <p data-i18n="emptyCart">Your shopping bag is empty.</p>
+      <button id="continueShopping" data-i18n="continueShopping">
+        CONTINUE SHOPPING
+      </button>
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+
+      <div class="cart-total">
+        <span data-i18n="subtotal">SUBTOTAL</span>
+        <strong id="cartSubtotal">0.000 DT</strong>
+      </div>
+
+      <p data-i18n="shippingNotice">
+        Shipping costs are confirmed during order processing.
+      </p>
+
+      <button id="checkoutButton" class="checkout-button" data-i18n="checkout">
+        PROCEED TO CHECKOUT →
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- PRODUCT DETAILS -->
+  <div class="modal-overlay" id="productModal" hidden>
+
+    <div class="product-modal">
+
+      <button id="closeProductModal" class="modal-close" aria-label="Close">✕</button>
+
+      <div class="modal-image">
+        <img id="modalProductImage" src="" alt="Product">
+      </div>
+
+      <div class="modal-details">
+
+        <span class="section-kicker" data-i18n="productDetails">
+          PRODUCT DETAILS
+        </span>
+
+        <h2 id="modalProductName"></h2>
+
+        <strong id="modalProductPrice"></strong>
+
+        <p id="modalProductDescription"></p>
+
+        <label for="productSize" data-i18n="selectSize">SELECT SIZE</label>
+
+        <select id="productSize">
+          <option value="">Choose a size</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="XXL">XXL</option>
+        </select>
+
+        <label for="productQuantity" data-i18n="quantity">QUANTITY</label>
+
+        <input type="number" id="productQuantity" min="1" value="1">
+
+        <button id="addToCartButton" class="add-to-cart-button" data-i18n="addToCart">
+          ADD TO CART
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- CHECKOUT -->
+  <section class="checkout-section" id="checkoutSection" hidden>
+
+    <div class="checkout-container">
+
+      <button id="backToShop" class="back-button" data-i18n="backToShop">
+        ← BACK TO SHOP
+      </button>
+
+      <span class="section-kicker" data-i18n="secureCheckout">
+        COMPLETE YOUR ORDER
+      </span>
+
+      <h2 data-i18n="checkoutTitle">CHECKOUT</h2>
+
+      <form id="checkoutForm">
+
+        <div class="checkout-grid">
+
+          <!-- CUSTOMER INFORMATION -->
+          <div class="checkout-fields">
+
+            <h3 data-i18n="customerInformation">CUSTOMER INFORMATION</h3>
+
+            <label for="customerName" data-i18n="fullName">Full Name *</label>
+            <input type="text" id="customerName" name="customerName" required>
+
+            <label for="customerPhone" data-i18n="phoneNumber">Phone Number *</label>
+            <input type="tel" id="customerPhone" name="customerPhone" required>
+
+            <label for="customerEmail" data-i18n="email">Email (Optional)</label>
+            <input type="email" id="customerEmail" name="customerEmail">
+
+            <label for="customerGovernorate" data-i18n="governorate">Governorate *</label>
+
+            <select id="customerGovernorate" name="governorate" required>
+              <option value="">Choose governorate</option>
+              <option value="Tunis">Tunis</option>
+              <option value="Ariana">Ariana</option>
+              <option value="Ben Arous">Ben Arous</option>
+              <option value="Manouba">Manouba</option>
+              <option value="Nabeul">Nabeul</option>
+              <option value="Zaghouan">Zaghouan</option>
+              <option value="Bizerte">Bizerte</option>
+              <option value="Beja">Beja</option>
+              <option value="Jendouba">Jendouba</option>
+              <option value="Kef">Kef</option>
+              <option value="Siliana">Siliana</option>
+              <option value="Sousse">Sousse</option>
+              <option value="Monastir">Monastir</option>
+              <option value="Mahdia">Mahdia</option>
+              <option value="Sfax">Sfax</option>
+              <option value="Kairouan">Kairouan</option>
+              <option value="Kasserine">Kasserine</option>
+              <option value="Sidi Bouzid">Sidi Bouzid</option>
+              <option value="Gabes">Gabes</option>
+              <option value="Medenine">Medenine</option>
+              <option value="Tataouine">Tataouine</option>
+              <option value="Gafsa">Gafsa</option>
+              <option value="Tozeur">Tozeur</option>
+              <option value="Kebili">Kebili</option>
+            </select>
+
+            <label for="customerCity" data-i18n="city">City / Delegation *</label>
+            <input type="text" id="customerCity" name="city" required>
+
+            <label for="customerAddress" data-i18n="address">Full Address *</label>
+            <textarea id="customerAddress" name="address" rows="3" required></textarea>
+
+            <label for="customerNotes" data-i18n="orderNotes">Order Notes</label>
+            <textarea id="customerNotes" name="notes" rows="2"></textarea>
+
+            <!-- PAYMENT -->
+            <h3 data-i18n="paymentMethod">PAYMENT METHOD</h3>
+
+            <div class="payment-options">
+
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="D17" required>
+                <span class="payment-card">
+                  <strong>D17</strong>
+                  <small data-i18n="d17Description">Pay with D17</small>
+                </span>
+              </label>
+
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Flouci">
+                <span class="payment-card">
+                  <strong>FLOUCI</strong>
+                  <small data-i18n="flouciDescription">Pay with Flouci</small>
+                </span>
+              </label>
+
+            </div>
+
+            <button type="submit" class="place-order-button" data-i18n="confirmOrder">
+              CONFIRM ORDER →
+            </button>
+
+            <p class="payment-notice" data-i18n="paymentNotice">
+              Payment instructions will be provided after order confirmation.
+            </p>
+
+          </div>
+
+          <!-- ORDER SUMMARY -->
+          <aside class="checkout-summary">
+
+            <h3 data-i18n="yourOrder">YOUR ORDER</h3>
+
+            <div id="checkoutItems"></div>
+
+            <div class="checkout-total">
+              <span data-i18n="total">TOTAL</span>
+              <strong id="checkoutTotal">0.000 DT</strong>
+            </div>
+
+          </aside>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- ORDER SUCCESS -->
+  <div class="success-overlay" id="orderSuccess" hidden>
+
+    <div class="success-card">
+
+      <div class="success-icon">✓</div>
+
+      <span class="section-kicker">ELCARTHAGI</span>
+
+      <h2 data-i18n="orderReceived">ORDER RECEIVED!</h2>
+
+      <p id="successDescription" data-i18n="successMessage">
+        Thank you for choosing ELCARTHAGI.
+      </p>
+
+      <p id="orderReference"></p>
+
+      <button id="successBackButton" data-i18n="backToShop">
+        BACK TO SHOP
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- FILTER BACKDROP -->
+  <div class="filter-backdrop" id="filterBackdrop"></div>
 
 </body>
 </html>
