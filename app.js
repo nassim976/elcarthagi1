@@ -4,10 +4,10 @@
 ========================================= */
 
 const HERO_IMAGES = [
-  "img9.JPG",
-  "img8.JPG",
-  "img7.JPG",
-  "img6.JPG"
+  "img9.hiec",
+  "img8.hiec",
+  "img7.heic",
+  "img6.heic"
 ];
 
 const PRODUCTS = [
